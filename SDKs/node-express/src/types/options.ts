@@ -7,6 +7,12 @@ export interface DevTraceOptions {
     serviceName?: string;
     /** Defaults to `process.env.NODE_ENV`, then "development". */
     environment?: string;
+    batchSize?:number;
+    flushIntervalMs?:number;
+    maxQueueSize?:number;
+    maxRetries?:number;
+    timeoutMs?:number;
+    retryBaseDelayMs?:number;
 }
 
 /** Options after validation and defaults have been applied. */
@@ -15,4 +21,10 @@ export interface ResolvedDevTraceOptions {
     endpoint: string;
     serviceName: string | null;
     environment: string;
+    batchSize:number;
+    flushIntervalMs:number;
+    maxQueueSize:number;
+    maxRetries:number;
+    timeoutMs:number;
+    retryBaseDelayMs:number;
 }
