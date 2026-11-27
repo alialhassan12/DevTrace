@@ -1,5 +1,6 @@
 import { createDevTraceMiddleware } from "./middleware/devtrace.middleware.js";
-import type { DevTraceOptions, ResolvedDevTraceOptions } from "./types/options.js";
+import { Transport } from "./transport/transport.js";
+import type { DevTraceMiddleware, DevTraceOptions, ResolvedDevTraceOptions } from "./types/options.js";
 import { DEFAULT_BATCH_SIZE, DEFAULT_ENDPOINT, DEFAULT_FLUSH_INTERVAL_MS, DEFAULT_MAX_QUEUE_SIZE, DEFAULT_MAX_RETRIES, DEFAULT_RETRY_BASE_DELAY_MS, DEFAULT_TIMEOUT_MS, SDK_VERSION } from "./config/defaults.js";
 
 export { SDK_VERSION };
@@ -55,8 +56,36 @@ const resolveOptions = (options: DevTraceOptions): ResolvedDevTraceOptions => {
     };
 };
 
-export const devTrace = (options: DevTraceOptions) =>
-    createDevTraceMiddleware(resolveOptions(options));
+export const devTrace = (options: DevTraceOptions): DevTraceMiddleware => {
+    const resolved = resolveOptions(options);
 
-export type { DevTraceOptions };
+    // ONE transport for the whole app. devTrace() runs once, at app.use(...);
+    // the middleware it returns runs on every request. Creating the transport
+    // inside the middleware would give each request its own queue and its own
+    // interval timer — no batching, and a timer leak per request.
+    const transport = new Transport({
+        endpoint: resolved.endpoint,
+        apiKey: resolved.apiKey,
+        batchSize: resolved.batchSize,
+        flushIntervalMs: resolved.flushIntervalMs,
+        maxQueueSize: resolved.maxQueueSize,
+        timeoutMs: resolved.timeoutMs,
+        maxRetries: resolved.maxRetries,
+        retryBaseDelayMs: resolved.retryBaseDelayMs,
+    });
+
+    // The arrow function is required: `transport.enqueue` on its own would be
+    // detached from `transport`, so `this` inside it would be undefined and
+    // `this.queue` would crash. The arrow keeps the call bound to the object.
+    const middleware = createDevTraceMiddleware(resolved, (event) => transport.enqueue(event));
+
+    // Hand the lifecycle methods to the caller by attaching them to the
+    // middleware function itself, so `app.use(tracer)` still works.
+    return Object.assign(middleware, {
+        flush: () => transport.flush(),
+        shutdown: (timeoutMs?: number) => transport.shutdown(timeoutMs),
+    });
+};
+
+export type { DevTraceMiddleware, DevTraceOptions };
 export type { MonitoringEvent, RequestOutcome } from "./types/monitoring-event.js";

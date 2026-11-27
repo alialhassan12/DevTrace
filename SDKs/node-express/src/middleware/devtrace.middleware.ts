@@ -9,14 +9,9 @@ import { REQUEST_ID_HEADER } from "../config/defaults.js";
 
 export type EventReporter = (event: MonitoringEvent) => void;
 
-// Placeholder until the batching HTTP transport exists.
-const logReporter: EventReporter = (event) => {
-    console.log("[DevTrace] event", JSON.stringify(event));
-};
-
 export function createDevTraceMiddleware(
     options: ResolvedDevTraceOptions,
-    report: EventReporter = logReporter
+    report: EventReporter
 ): RequestHandler {
     return (req, res, next) => {
         try {

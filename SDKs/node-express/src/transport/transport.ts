@@ -1,17 +1,25 @@
-import { MAX_RETRY_DELAY_MS, SDK_NAME, SDK_VERSION } from "../config/defaults.js";
+import { DEFAULT_SHUTDOWN_TIMEOUT_MS, MAX_RETRY_DELAY_MS, SDK_NAME, SDK_VERSION } from "../config/defaults.js";
 import type { MonitoringEvent } from "../types/monitoring-event.js";
+import type { ResolvedDevTraceOptions } from "../types/options.js";
 import { EventQueue } from "./event-queue.js";
 
-export interface TransportConfig{
-    endpoint:string;
-    apiKey:string;
-    batchSize:number;  // max events per HTTP request; flush as soon as this many are waiting
-    flushIntervalMs:number; // every N ms, send whatever is waiting, even if it's less than a full batch
-    maxQueueSize:number; // max events held in memory; beyond this the oldest are dropped
-    timeoutMs:number; // give up on an HTTP request after N ms
-    maxRetries:number; // retries AFTER the first try; 3 → at most 4 tries per batch
-    retryBaseDelayMs:number; // first backoff wait; doubles each retry. Tests can set it to ~10ms
-}
+/**
+ * The transport only needs the delivery-related settings, never the ones used
+ * to build an event (serviceName, environment). Deriving them from
+ * ResolvedDevTraceOptions means adding an option can't silently leave the
+ * transport out of sync.
+ */
+export type TransportConfig = Pick<
+    ResolvedDevTraceOptions,
+    | "endpoint"
+    | "apiKey"
+    | "batchSize"
+    | "flushIntervalMs"
+    | "maxQueueSize"
+    | "timeoutMs"
+    | "maxRetries"
+    | "retryBaseDelayMs"
+>;
 
 /**
  * What ONE attempt to send a batch produced. `send` only reports this;
@@ -84,6 +92,13 @@ export class Transport{
     private readonly timer:NodeJS.Timeout;
     private flushing:Promise<void> | null =null;
 
+    // True once shutdown() has been called. From then on we take no new work,
+    // so requests still finishing during shutdown can't restart flushes.
+    private closed = false;
+
+    // Events currently in a batch being sent (already removed from the queue).
+    private inFlight = 0;
+
     constructor(private readonly config:TransportConfig){
         this.queue=new EventQueue(config.maxQueueSize);
 
@@ -100,6 +115,10 @@ export class Transport{
     }
 
     enqueue(event:MonitoringEvent):void{
+        // Shutting down: ignore late events instead of starting a new flush
+        // after the final one has already been sent.
+        if(this.closed) return;
+
         this.queue.push(event);
 
         // A full batch is waiting, so send now instead of waiting for the timer.
@@ -130,6 +149,44 @@ export class Transport{
     }
 
     /**
+     * Stop the SDK and send whatever is still queued. Call this from the app's
+     * own SIGTERM/SIGINT handler before exiting.
+     *
+     * The SDK deliberately does NOT add a signal listener itself: that would
+     * change how the host app shuts down. The app decides when to stop.
+     *
+     * Steps:
+     *  1. closed = true  → late events from in-flight requests are ignored, so
+     *     nothing can restart a flush after this one.
+     *  2. clearInterval → the periodic flush stops; no timer left behind.
+     *  3. race the final flush against a deadline → if Laravel is down and we're
+     *     in the middle of retrying, shutdown still returns on time instead of
+     *     hanging the user's process.
+     *
+     * Safe to call more than once: the second call is a no-op.
+     */
+    async shutdown(timeoutMs:number = DEFAULT_SHUTDOWN_TIMEOUT_MS):Promise<void>{
+        if(this.closed) return;
+        this.closed = true;
+
+        clearInterval(this.timer);
+
+        // `true` = the flush finished, `false` = the deadline won.
+        // The losing sleep() is unref'd, so it can't keep the process alive.
+        const flushed = await Promise.race([
+            this.flush().then(() => true),
+            sleep(timeoutMs).then(() => false),
+        ]);
+
+        if(!flushed){
+            const unsent = this.queue.size + this.inFlight;
+            console.warn(
+                `[DevTrace] shutdown timed out after ${timeoutMs}ms; ${unsent} events may not have been sent`
+            );
+        }
+    }
+
+    /**
      * Keep sending batches until the queue is empty.
      * 120 waiting, batchSize 50 → sends 50, then 50, then 20.
      * Batches go one after another (await), never in parallel.
@@ -138,7 +195,15 @@ export class Transport{
     private async drain():Promise<void>{
         while(this.queue.size>0){
             const batch=this.queue.take(this.config.batchSize);
-            await this.sendWithRetry(batch);
+
+            // Taken out of the queue but not delivered yet. shutdown() needs
+            // this to report how much is really unsent.
+            this.inFlight = batch.length;
+            try {
+                await this.sendWithRetry(batch);
+            } finally {
+                this.inFlight = 0;
+            }
         }
     }
 

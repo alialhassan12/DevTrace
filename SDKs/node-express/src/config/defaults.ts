@@ -20,3 +20,8 @@ export const DEFAULT_FLUSH_INTERVAL_MS=5000;
 export const DEFAULT_MAX_QUEUE_SIZE=1000;
 export const DEFAULT_TIMEOUT_MS=5000;
 
+// How long shutdown() waits for the final flush before giving up.
+// Long enough for one last batch to land, short enough that a dead
+// ingestion server can't hold the user's process open for long.
+export const DEFAULT_SHUTDOWN_TIMEOUT_MS=5000;
+
