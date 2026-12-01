@@ -170,19 +170,19 @@ enqueue(event)
    ├─ transport closed?      → ignore (shutdown in progress)
    ├─ size >= maxQueueSize?  → shift() the OLDEST event, droppedCount++
    ├─ push(event)
-   └─ size >= batchSize?     → void flush()      (fire-and-forget)
+   └─ size >= batchSize?     → void flush(false)  (full batches only)
 ```
 
 `enqueue` is synchronous and costs microseconds, so it cannot block or throw.
 
 ### Flush triggers
 
-| Trigger | Condition |
-|---|---|
-| Size | `enqueue` sees at least `batchSize` events waiting |
-| Time | `setInterval` every `flushIntervalMs` — `.unref()`'d so it never keeps the process alive |
-| Manual | `tracer.flush()` |
-| Shutdown | `tracer.shutdown()` |
+| Trigger | Condition | Sends |
+|---|---|---|
+| Size | `enqueue` sees at least `batchSize` events waiting | **full batches only** — the tail waits for the timer |
+| Time | `setInterval` every `flushIntervalMs` — `.unref()`'d so it never keeps the process alive | everything waiting |
+| Manual | `tracer.flush()` | everything waiting |
+| Shutdown | `tracer.shutdown()` | everything waiting, within the deadline |
 
 ---
 
@@ -228,12 +228,13 @@ yet; they arrive with header/body capture and redaction.
 ### Batching
 
 ```
-flush()
-  └─ already flushing? → return the SAME promise   (single-flight)
-     else → flushing = drain().finally(() => flushing = null)
+flush(all = true)
+  ├─ all === true  → force = true          (upgrade an in-flight drain)
+  ├─ already flushing? → return the SAME promise   (single-flight)
+  └─ else → flushing = drain().finally(() => { flushing = null; force = false })
 
 drain()
-  while (queue.size > 0):
+  while (force ? queue.size > 0 : queue.size >= batchSize):
       batch = queue.take(batchSize)    // removed from the queue here
       inFlight = batch.length
       await sendWithRetry(batch)       // batches run strictly one after another
@@ -241,8 +242,18 @@ drain()
 ```
 
 Single-flight means a burst of 200 requests cannot fire overlapping POSTs.
-`drain` loops until the queue is empty, so events arriving mid-flush are still
-sent by that same flush.
+
+The loop condition is the important part. `enqueue` calls `flush(false)`, so the
+size trigger only sends **full** batches: once the queue drops below `batchSize`,
+`drain` stops and leaves the tail to the timer. If it looped while `size > 0`
+instead, a steady trickle of requests would be sent as one POST per event — each
+POST finishes before the next `batchSize` events accumulate, so the loop would
+never let the queue fill again.
+
+The timer, `flush()` and `shutdown()` pass `all = true`, which sets `force` and
+sends everything, partial last batch included. A forced flush that arrives while
+a size-triggered drain is running upgrades that drain rather than returning early,
+so shutdown can never leave events behind.
 
 ### One attempt (`send`)
 

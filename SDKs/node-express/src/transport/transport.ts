@@ -99,6 +99,12 @@ export class Transport{
     // Events currently in a batch being sent (already removed from the queue).
     private inFlight = 0;
 
+    // True while the running drain must empty the queue completely. Set by
+    // flush(true) (timer, manual flush, shutdown) and read on every loop
+    // iteration, so a forced flush can upgrade a size-triggered drain that is
+    // already in progress.
+    private force = false;
+
     constructor(private readonly config:TransportConfig){
         this.queue=new EventQueue(config.maxQueueSize);
 
@@ -122,18 +128,36 @@ export class Transport{
         this.queue.push(event);
 
         // A full batch is waiting, so send now instead of waiting for the timer.
+        // `false` = full batches only: the tail of a burst stays queued for the
+        // timer instead of being sent as a chain of one-event requests.
         // `void` = start it, don't wait. The user's request continues immediately.
         if(this.queue.size >= this.config.batchSize){
-            void this.flush();
+            void this.flush(false);
         }
 
     }
 
     /**
-     * "Send everything that's waiting, now."
-     * Only one flush runs at a time; extra calls wait on the one already running.
+     * "Send what's waiting, now."
+     *
+     * `all = false` (size trigger): send only FULL batches. A partial batch is
+     *   left in the queue for the timer. Without this, a steady trickle where
+     *   each POST finishes before the next `batchSize` events arrive would be
+     *   sent one event per request: the loop would keep finding "something"
+     *   waiting and the queue would never fill up again.
+     *
+     * `all = true` (timer, manual flush, shutdown): send everything, including
+     *   a partial last batch.
+     *
+     * Only one drain runs at a time. A forced flush that arrives while a
+     * size-triggered drain is running UPGRADES it via `force` instead of
+     * returning early, so shutdown can't leave events behind.
      */
-    flush():Promise<void>{
+    flush(all = true):Promise<void>{
+        if(all){
+            this.force=true;
+        }
+
         if(this.flushing){
             return this.flushing;
         }
@@ -143,6 +167,7 @@ export class Transport{
         // `flushing`, so the next flush() call is allowed to start a new one.
         this.flushing=this.drain().finally(()=>{
             this.flushing=null;
+            this.force=false;
         });
 
         return this.flushing;
@@ -187,13 +212,19 @@ export class Transport{
     }
 
     /**
-     * Keep sending batches until the queue is empty.
-     * 120 waiting, batchSize 50 → sends 50, then 50, then 20.
+     * Keep sending batches while the current mode says there is work.
+     *
+     * Full batches only unless forced:
+     * - size trigger: stop as soon as fewer than `batchSize` are waiting, so
+     *   the timer gets to flush the tail as one batch instead of one event
+     *   per request.
+     * - forced (timer, manual flush, shutdown): stop only when empty.
+     *
      * Batches go one after another (await), never in parallel.
      * While a batch is retrying, new events wait in the queue (its cap protects memory).
      */
     private async drain():Promise<void>{
-        while(this.queue.size>0){
+        while(this.force ? this.queue.size>0 : this.queue.size>=this.config.batchSize){
             const batch=this.queue.take(this.config.batchSize);
 
             // Taken out of the queue but not delivered yet. shutdown() needs
