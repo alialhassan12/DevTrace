@@ -317,8 +317,9 @@ export default function Home() {
                 <CopyButton text="npm i ./SDKs/node-express" />
               </div>
 
-              <pre className="mt-3 overflow-x-auto rounded-2xl bg-foreground/[0.07] p-4 font-mono text-[12.5px] leading-6 text-foreground">
-                <code>{`import { devTrace } from "@devtrace/node-express";
+              <pre className="mt-3 overflow-x-auto rounded-2xl bg-foreground/[0.07] p-4 font-mono text-[12px] leading-6 text-foreground sm:text-[12.5px]">
+                <code>{`import { devTrace } from
+  "@devtrace/node-express";
 
 const tracer = devTrace({
   apiKey: process.env.DEVTRACE_API_KEY!,

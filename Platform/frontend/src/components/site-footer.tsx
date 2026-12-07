@@ -10,12 +10,16 @@ export function SiteFooter() {
   return (
     <footer className="shell pb-10 pt-20 md:pt-28">
       <div className="frame">
-        <nav className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[14px] text-muted-foreground">
+        <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[14px] text-muted-foreground">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="transition-colors hover:text-foreground"
+              className={
+                link.href === "#install"
+                  ? "hidden transition-colors hover:text-foreground sm:inline"
+                  : "transition-colors hover:text-foreground"
+              }
             >
               {link.label}
             </a>
