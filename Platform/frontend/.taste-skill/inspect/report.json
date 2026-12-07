@@ -1,6 +1,6 @@
 {
  "url": "http://localhost:3000",
- "at": "2026-12-07T13:39:39.903Z",
+ "at": "2026-12-07T13:46:32.620Z",
  "allow": [
   "few-pictures",
   "size-count",
@@ -18,7 +18,7 @@
     0.61,
     0.51,
     0.93,
-    0.69
+    0.68
    ],
    "motion": {
     "elements": 86,
@@ -34,7 +34,7 @@
      "h": 900
     },
     "page": {
-     "height": 5364,
+     "height": 5388,
      "screens": 6,
      "words": 951,
      "img": 0,
@@ -107,7 +107,7 @@
       "kind": "heading"
      },
      {
-      "text": "386",
+      "text": "389",
       "words": 1,
       "chars": 3,
       "lines": 1,
@@ -128,7 +128,7 @@
       "kind": "statement"
      },
      {
-      "text": "193ms",
+      "text": "214ms",
       "words": 1,
       "chars": 5,
       "lines": 1,
@@ -291,7 +291,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.31,
-      "top": 4534,
+      "top": 4546,
       "tag": "h2",
       "kind": "heading"
      },
@@ -312,7 +312,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.8,
-      "top": 5102,
+      "top": 5126,
       "tag": "p",
       "kind": "statement"
      }
@@ -511,6 +511,7 @@
     },
     "fontsLoaded": [
      "space grotesk",
+     "space grotesk fallback",
      "geist",
      "geist mono",
      "__nextjs-geist"
@@ -521,7 +522,7 @@
      "w": 1440,
      "h": 900
     },
-    "pageH": 5364,
+    "pageH": 5388,
     "margins": {
      "left": 144,
      "right": 148
@@ -532,7 +533,7 @@
       "tag": "section",
       "top": 64,
       "height": 1338,
-      "words": 238,
+      "words": 235,
       "media": 0,
       "middle": 40,
       "heading": {
@@ -646,10 +647,10 @@
       "sel": "section#install.on-lime",
       "tag": "section",
       "top": 4413,
-      "height": 516,
+      "height": 540,
       "words": 77,
       "media": 0,
-      "middle": 165,
+      "middle": 240,
       "heading": {
        "text": "One line, then one import.",
        "size": 58,
@@ -668,7 +669,7 @@
      {
       "sel": "footer.shell.pb-10",
       "tag": "footer",
-      "top": 4929,
+      "top": 4953,
       "height": 435,
       "words": 17,
       "media": 0,
@@ -757,7 +758,7 @@
      "h": 1024
     },
     "page": {
-     "height": 6557,
+     "height": 6581,
      "screens": 6.4,
      "words": 950,
      "img": 0,
@@ -1035,7 +1036,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.91,
-      "top": 6373,
+      "top": 6397,
       "tag": "p",
       "kind": "statement"
      }
@@ -1244,7 +1245,7 @@
      "w": 768,
      "h": 1024
     },
-    "pageH": 6557,
+    "pageH": 6581,
     "margins": {
      "left": 35,
      "right": 44
@@ -1369,7 +1370,7 @@
       "sel": "section#install.on-lime",
       "tag": "section",
       "top": 5446,
-      "height": 753,
+      "height": 777,
       "words": 77,
       "media": 0,
       "middle": 190,
@@ -1391,7 +1392,7 @@
      {
       "sel": "footer.shell.pb-10",
       "tag": "footer",
-      "top": 6200,
+      "top": 6224,
       "height": 357,
       "words": 17,
       "media": 0,
@@ -1457,8 +1458,8 @@
     0.63,
     0.74,
     0.99,
-    0.75,
-    0.54
+    0.81,
+    0.71
    ],
    "motion": {
     "elements": 89,
@@ -1474,9 +1475,9 @@
      "h": 844
     },
     "page": {
-     "height": 7821,
+     "height": 7812,
      "screens": 9.3,
-     "words": 920,
+     "words": 919,
      "img": 0,
      "video": 0,
      "canvas": 0,
@@ -1752,7 +1753,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 7616,
+      "top": 7607,
       "tag": "p",
       "kind": "statement"
      }
@@ -1960,7 +1961,7 @@
      "w": 390,
      "h": 844
     },
-    "pageH": 7821,
+    "pageH": 7812,
     "margins": {
      "left": 20,
      "right": 20
@@ -2085,7 +2086,7 @@
       "sel": "section#install.on-lime",
       "tag": "section",
       "top": 6694,
-      "height": 748,
+      "height": 772,
       "words": 77,
       "media": 0,
       "middle": 0,
@@ -2095,9 +2096,9 @@
        "tag": "h2"
       },
       "left": 20,
-      "right": 20,
+      "right": 23,
       "textLeft": 20,
-      "textRight": 20,
+      "textRight": 23,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -2107,9 +2108,9 @@
      {
       "sel": "footer.shell.pb-10",
       "tag": "footer",
-      "top": 7442,
-      "height": 379,
-      "words": 17,
+      "top": 7466,
+      "height": 346,
+      "words": 16,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -2117,10 +2118,10 @@
        "size": 56,
        "tag": "p"
       },
-      "left": 21,
-      "right": 21,
-      "textLeft": 21,
-      "textRight": 21,
+      "left": 27,
+      "right": 27,
+      "textLeft": 27,
+      "textRight": 27,
       "fullBleed": false,
       "footer": true,
       "hero": false,
