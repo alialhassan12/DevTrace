@@ -1,0 +1,2192 @@
+{
+ "url": "http://localhost:3000",
+ "at": "2026-12-07T13:39:39.903Z",
+ "allow": [
+  "few-pictures",
+  "size-count",
+  "no-footage"
+ ],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 6,
+   "filled": [
+    0.48,
+    0.39,
+    0.61,
+    0.51,
+    0.93,
+    0.69
+   ],
+   "motion": {
+    "elements": 86,
+    "css": 25,
+    "transitions": 0,
+    "scripted": 61,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 5364,
+     "screens": 6,
+     "words": 951,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 4,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Every request leaves a trace.",
+     "words": 5,
+     "chars": 29,
+     "lines": 2,
+     "size": 72,
+     "vw": 5,
+     "font": "Space Grotesk",
+     "weight": 600,
+     "tracking": -0.035,
+     "leading": 1.02,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.52,
+     "top": 128,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Every request leaves a trace.",
+     "words": 5,
+     "lines": 2,
+     "size": 72,
+     "font": "Space Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Every request leaves a trace.",
+      "words": 5,
+      "chars": 29,
+      "lines": 2,
+      "size": 72,
+      "vw": 5,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.52,
+      "top": 128,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "386",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Space Grotesk",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.18,
+      "top": 630,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "193ms",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Space Grotesk",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.18,
+      "top": 630,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "2.3%",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Space Grotesk",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.18,
+      "top": 630,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "9",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Space Grotesk",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.18,
+      "top": 630,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Mount it once, then forget it.",
+      "words": 6,
+      "chars": 30,
+      "lines": 2,
+      "size": 49.6,
+      "vw": 3.4,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 1514,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "What it keeps.",
+      "words": 3,
+      "chars": 14,
+      "lines": 1,
+      "size": 49.6,
+      "vw": 3.4,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 2460,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The defaults, in full.",
+      "words": 4,
+      "chars": 22,
+      "lines": 1,
+      "size": 49.6,
+      "vw": 3.4,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.31,
+      "top": 3167,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Before the first request.",
+      "words": 4,
+      "chars": 25,
+      "lines": 1,
+      "size": 49.6,
+      "vw": 3.4,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 3797,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "One line, then one import.",
+      "words": 5,
+      "chars": 26,
+      "lines": 2,
+      "size": 57.6,
+      "vw": 4,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.31,
+      "top": 4534,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "DEVTRACE.",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 207.4,
+      "vw": 14.4,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.055,
+      "leading": 0.8,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.8,
+      "top": 5102,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 5,
+     "centered": 1,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Space Grotesk",
+       "share": 0.86,
+       "mono": false
+      },
+      {
+       "family": "Geist Mono",
+       "share": 0.14,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      50,
+      58,
+      72,
+      207
+     ],
+     "sizeCount": 12,
+     "notLoaded": [],
+     "body": {
+      "font": "Space Grotesk",
+      "size": 16,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 19
+     },
+     "measureChars": 67,
+     "max": {
+      "size": 207.4,
+      "vw": 14.4,
+      "font": "Space Grotesk",
+      "text": "DevTrace"
+     },
+     "monoShare": 0.14,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "Geist Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.01,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#090b0c",
+     "bodyBgHsl": {
+      "h": 200,
+      "s": 0.14,
+      "l": 0.04
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#090b0c",
+       "top": 0,
+       "hsl": {
+        "h": 200,
+        "s": 0.14,
+        "l": 0.04
+       }
+      },
+      {
+       "color": "#1b2022",
+       "top": 555,
+       "hsl": {
+        "h": 197,
+        "s": 0.11,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#121617",
+       "top": 562,
+       "hsl": {
+        "h": 192,
+        "s": 0.12,
+        "l": 0.08
+       }
+      },
+      {
+       "color": "#9ae600",
+       "top": 4413,
+       "hsl": {
+        "h": 80,
+        "s": 1,
+        "l": 0.45
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f9fbfb",
+       "share": 0.66
+      },
+      {
+       "color": "#9ca8ab",
+       "share": 0.16
+      },
+      {
+       "color": "#fafbfb",
+       "share": 0.1
+      },
+      {
+       "color": "#090b0c",
+       "share": 0.06
+      },
+      {
+       "color": "#090b0b",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#9ae600",
+      "hsl": {
+       "h": 80,
+       "s": 1,
+       "l": 0.45
+      },
+      "fg": "#090b0c"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 36,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Install",
+      "Install the SDK",
+      "Pause"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 7,
+     "boxRadius": 18,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 6,
+     "fixed": false,
+     "height": 64,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "space grotesk",
+     "geist",
+     "geist mono",
+     "__nextjs-geist"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 5364,
+    "margins": {
+     "left": 144,
+     "right": 148
+    },
+    "sections": [
+     {
+      "sel": "section#console.shell.pb-16",
+      "tag": "section",
+      "top": 64,
+      "height": 1338,
+      "words": 238,
+      "media": 0,
+      "middle": 40,
+      "heading": {
+       "text": "Every request leaves a trace.",
+       "size": 72,
+       "tag": "h1"
+      },
+      "left": 144,
+      "right": 144,
+      "textLeft": 144,
+      "textRight": 144,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#how.shell.py-20",
+      "tag": "section",
+      "top": 1402,
+      "height": 946,
+      "words": 198,
+      "media": 0,
+      "middle": 58,
+      "heading": {
+       "text": "Mount it once, then forget it.",
+       "size": 50,
+       "tag": "h2"
+      },
+      "left": 144,
+      "right": 147,
+      "textLeft": 144,
+      "textRight": 147,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#what.bg-muted/50",
+      "tag": "section",
+      "top": 2348,
+      "height": 706,
+      "words": 158,
+      "media": 0,
+      "middle": 96,
+      "heading": {
+       "text": "What it keeps.",
+       "size": 50,
+       "tag": "h2"
+      },
+      "left": 144,
+      "right": 158,
+      "textLeft": 144,
+      "textRight": 158,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#limits.shell.py-20",
+      "tag": "section",
+      "top": 3055,
+      "height": 630,
+      "words": 64,
+      "media": 0,
+      "middle": 188,
+      "heading": {
+       "text": "The defaults, in full.",
+       "size": 50,
+       "tag": "h2"
+      },
+      "left": 144,
+      "right": 238,
+      "textLeft": 144,
+      "textRight": 238,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#questions.bg-muted/50",
+      "tag": "section",
+      "top": 3685,
+      "height": 729,
+      "words": 220,
+      "media": 0,
+      "middle": 55,
+      "heading": {
+       "text": "Before the first request.",
+       "size": 50,
+       "tag": "h2"
+      },
+      "left": 144,
+      "right": 159,
+      "textLeft": 144,
+      "textRight": 159,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#install.on-lime",
+      "tag": "section",
+      "top": 4413,
+      "height": 516,
+      "words": 77,
+      "media": 0,
+      "middle": 165,
+      "heading": {
+       "text": "One line, then one import.",
+       "size": 58,
+       "tag": "h2"
+      },
+      "left": 144,
+      "right": 160,
+      "textLeft": 144,
+      "textRight": 192,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.shell.pb-10",
+      "tag": "footer",
+      "top": 4929,
+      "height": 435,
+      "words": 17,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "DevTrace",
+       "size": 207,
+       "tag": "p"
+      },
+      "left": 235,
+      "right": 283,
+      "textLeft": 235,
+      "textRight": 283,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Every request leaves a trace.",
+      "size": 72,
+      "top": 128,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 144,
+      "n": 26
+     },
+     {
+      "x": 744,
+      "n": 14
+     },
+     {
+      "x": 848,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 42,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.16,
+    "voidBox": {
+     "x": 660,
+     "y": 120,
+     "w": 420,
+     "h": 480
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 7,
+   "filled": [
+    0.5,
+    0.45,
+    0.56,
+    0.73,
+    0.59,
+    0.94,
+    0.73
+   ],
+   "motion": {
+    "elements": 87,
+    "css": 26,
+    "transitions": 0,
+    "scripted": 61,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 6557,
+     "screens": 6.4,
+     "words": 950,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 4,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Every request leaves a trace.",
+     "words": 5,
+     "chars": 29,
+     "lines": 2,
+     "size": 43,
+     "vw": 5.6,
+     "font": "Space Grotesk",
+     "weight": 600,
+     "tracking": -0.035,
+     "leading": 1.02,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.65,
+     "top": 128,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Every request leaves a trace.",
+     "words": 5,
+     "lines": 2,
+     "size": 43,
+     "font": "Space Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Every request leaves a trace.",
+      "words": 5,
+      "chars": 29,
+      "lines": 2,
+      "size": 43,
+      "vw": 5.6,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.65,
+      "top": 128,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "386",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Space Grotesk",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.19,
+      "top": 631,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "193ms",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Space Grotesk",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.19,
+      "top": 631,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "2.3%",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Space Grotesk",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.19,
+      "top": 631,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "9",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Space Grotesk",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.19,
+      "top": 631,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Mount it once, then forget it.",
+      "words": 6,
+      "chars": 30,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 1973,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "What it keeps.",
+      "words": 3,
+      "chars": 14,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 3054,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The defaults, in full.",
+      "words": 4,
+      "chars": 22,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 3895,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Before the first request.",
+      "words": 4,
+      "chars": 25,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 4666,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "One line, then one import.",
+      "words": 5,
+      "chars": 26,
+      "lines": 1,
+      "size": 35.3,
+      "vw": 4.6,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.67,
+      "top": 5558,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "DEVTRACE.",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 110.6,
+      "vw": 14.4,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.055,
+      "leading": 0.8,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 6373,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 5,
+     "centered": 1,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Space Grotesk",
+       "share": 0.86,
+       "mono": false
+      },
+      {
+       "family": "Geist Mono",
+       "share": 0.14,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      32,
+      35,
+      43,
+      111
+     ],
+     "sizeCount": 12,
+     "notLoaded": [],
+     "body": {
+      "font": "Space Grotesk",
+      "size": 16,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 19
+     },
+     "measureChars": 40,
+     "max": {
+      "size": 110.6,
+      "vw": 14.4,
+      "font": "Space Grotesk",
+      "text": "DevTrace"
+     },
+     "monoShare": 0.14,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "Geist Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.01,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#090b0c",
+     "bodyBgHsl": {
+      "h": 200,
+      "s": 0.14,
+      "l": 0.04
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#090b0c",
+       "top": 0,
+       "hsl": {
+        "h": 200,
+        "s": 0.14,
+        "l": 0.04
+       }
+      },
+      {
+       "color": "#1b2022",
+       "top": 556,
+       "hsl": {
+        "h": 197,
+        "s": 0.11,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#121617",
+       "top": 563,
+       "hsl": {
+        "h": 192,
+        "s": 0.12,
+        "l": 0.08
+       }
+      },
+      {
+       "color": "#9ae600",
+       "top": 5446,
+       "hsl": {
+        "h": 80,
+        "s": 1,
+        "l": 0.45
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f9fbfb",
+       "share": 0.66
+      },
+      {
+       "color": "#9ca8ab",
+       "share": 0.16
+      },
+      {
+       "color": "#fafbfb",
+       "share": 0.1
+      },
+      {
+       "color": "#090b0c",
+       "share": 0.06
+      },
+      {
+       "color": "#090b0b",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#9ae600",
+      "hsl": {
+       "h": 80,
+       "s": 1,
+       "l": 0.45
+      },
+      "fg": "#090b0c"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 36,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Install",
+      "Install the SDK",
+      "Pause"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 7,
+     "boxRadius": 18,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 5,
+     "fixed": false,
+     "height": 64,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "space grotesk",
+     "geist",
+     "geist mono",
+     "__nextjs-geist"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 6557,
+    "margins": {
+     "left": 35,
+     "right": 44
+    },
+    "sections": [
+     {
+      "sel": "section#console.shell.pb-16",
+      "tag": "section",
+      "top": 64,
+      "height": 1797,
+      "words": 238,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Every request leaves a trace.",
+       "size": 43,
+       "tag": "h1"
+      },
+      "left": 35,
+      "right": 35,
+      "textLeft": 35,
+      "textRight": 35,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#how.shell.py-20",
+      "tag": "section",
+      "top": 1861,
+      "height": 1081,
+      "words": 198,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Mount it once, then forget it.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 35,
+      "right": 37,
+      "textLeft": 35,
+      "textRight": 37,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#what.bg-muted/50",
+      "tag": "section",
+      "top": 2942,
+      "height": 841,
+      "words": 158,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "What it keeps.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 35,
+      "right": 43,
+      "textLeft": 35,
+      "textRight": 43,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#limits.shell.py-20",
+      "tag": "section",
+      "top": 3783,
+      "height": 771,
+      "words": 64,
+      "media": 0,
+      "middle": 24,
+      "heading": {
+       "text": "The defaults, in full.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 35,
+      "right": 145,
+      "textLeft": 35,
+      "textRight": 145,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#questions.bg-muted/50",
+      "tag": "section",
+      "top": 4554,
+      "height": 893,
+      "words": 220,
+      "media": 0,
+      "middle": 23,
+      "heading": {
+       "text": "Before the first request.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 35,
+      "right": 41,
+      "textLeft": 35,
+      "textRight": 41,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#install.on-lime",
+      "tag": "section",
+      "top": 5446,
+      "height": 753,
+      "words": 77,
+      "media": 0,
+      "middle": 190,
+      "heading": {
+       "text": "One line, then one import.",
+       "size": 35,
+       "tag": "h2"
+      },
+      "left": 35,
+      "right": 51,
+      "textLeft": 35,
+      "textRight": 83,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.shell.pb-10",
+      "tag": "footer",
+      "top": 6200,
+      "height": 357,
+      "words": 17,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "DevTrace",
+       "size": 111,
+       "tag": "p"
+      },
+      "left": 125,
+      "right": 151,
+      "textLeft": 125,
+      "textRight": 151,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Every request leaves a trace.",
+      "size": 43,
+      "top": 128,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 35,
+      "n": 28
+     },
+     {
+      "x": 408,
+      "n": 14
+     }
+    ],
+    "leftBlocks": 42,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 10,
+   "filled": [
+    0.48,
+    0.75,
+    0.54,
+    0.69,
+    0.86,
+    0.63,
+    0.74,
+    0.99,
+    0.75,
+    0.54
+   ],
+   "motion": {
+    "elements": 89,
+    "css": 28,
+    "transitions": 0,
+    "scripted": 61,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 7821,
+     "screens": 9.3,
+     "words": 920,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 4,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Every request leaves a trace.",
+     "words": 5,
+     "chars": 29,
+     "lines": 2,
+     "size": 40,
+     "vw": 10.3,
+     "font": "Space Grotesk",
+     "weight": 600,
+     "tracking": -0.035,
+     "leading": 1.02,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 104,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Every request leaves a trace.",
+     "words": 5,
+     "lines": 2,
+     "size": 40,
+     "font": "Space Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Every request leaves a trace.",
+      "words": 5,
+      "chars": 29,
+      "lines": 2,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 104,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "377",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Space Grotesk",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.37,
+      "top": 665,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "201ms",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Space Grotesk",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.37,
+      "top": 665,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "2.4%",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Space Grotesk",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.37,
+      "top": 735,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "9",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Space Grotesk",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.37,
+      "top": 735,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Mount it once, then forget it.",
+      "words": 6,
+      "chars": 30,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2029,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "What it keeps.",
+      "words": 3,
+      "chars": 14,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3621,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The defaults, in full.",
+      "words": 4,
+      "chars": 22,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4720,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Before the first request.",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5414,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "One line, then one import.",
+      "words": 5,
+      "chars": 26,
+      "lines": 2,
+      "size": 35.2,
+      "vw": 9,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6774,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "DEVTRACE.",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Space Grotesk",
+      "weight": 600,
+      "tracking": -0.055,
+      "leading": 0.8,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 7616,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 5,
+     "centered": 1,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Space Grotesk",
+       "share": 0.86,
+       "mono": false
+      },
+      {
+       "family": "Geist Mono",
+       "share": 0.14,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      32,
+      35,
+      40,
+      56
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": {
+      "font": "Space Grotesk",
+      "size": 16,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 19
+     },
+     "measureChars": 44,
+     "max": {
+      "size": 56.2,
+      "vw": 14.4,
+      "font": "Space Grotesk",
+      "text": "DevTrace"
+     },
+     "monoShare": 0.14,
+     "monoProseShare": 0,
+     "monoFamilies": [
+      "Geist Mono"
+     ],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.01,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#090b0c",
+     "bodyBgHsl": {
+      "h": 200,
+      "s": 0.14,
+      "l": 0.04
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#090b0c",
+       "top": 0,
+       "hsl": {
+        "h": 200,
+        "s": 0.14,
+        "l": 0.04
+       }
+      },
+      {
+       "color": "#1b2022",
+       "top": 590,
+       "hsl": {
+        "h": 197,
+        "s": 0.11,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#121617",
+       "top": 597,
+       "hsl": {
+        "h": 192,
+        "s": 0.12,
+        "l": 0.08
+       }
+      },
+      {
+       "color": "#9ae600",
+       "top": 6694,
+       "hsl": {
+        "h": 80,
+        "s": 1,
+        "l": 0.45
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f9fbfb",
+       "share": 0.69
+      },
+      {
+       "color": "#9ca8ab",
+       "share": 0.12
+      },
+      {
+       "color": "#fafbfb",
+       "share": 0.1
+      },
+      {
+       "color": "#090b0c",
+       "share": 0.06
+      },
+      {
+       "color": "#090b0b",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#9ae600",
+      "hsl": {
+       "h": 80,
+       "s": 1,
+       "l": 0.45
+      },
+      "fg": "#090b0c"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 36,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Install",
+      "Install the SDK",
+      "Pause"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 7,
+     "boxRadius": 18,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 2,
+     "fixed": false,
+     "height": 64,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "space grotesk",
+     "geist",
+     "geist mono",
+     "__nextjs-geist"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 7821,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "section#console.shell.pb-16",
+      "tag": "section",
+      "top": 64,
+      "height": 1885,
+      "words": 219,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Every request leaves a trace.",
+       "size": 40,
+       "tag": "h1"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#how.shell.py-20",
+      "tag": "section",
+      "top": 1949,
+      "height": 1591,
+      "words": 198,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Mount it once, then forget it.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#what.bg-muted/50",
+      "tag": "section",
+      "top": 3541,
+      "height": 1099,
+      "words": 158,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "What it keeps.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 24,
+      "textLeft": 20,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#limits.shell.py-20",
+      "tag": "section",
+      "top": 4640,
+      "height": 695,
+      "words": 55,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "The defaults, in full.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#questions.bg-muted/50",
+      "tag": "section",
+      "top": 5334,
+      "height": 1359,
+      "words": 220,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Before the first request.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#install.on-lime",
+      "tag": "section",
+      "top": 6694,
+      "height": 748,
+      "words": 77,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "One line, then one import.",
+       "size": 35,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.shell.pb-10",
+      "tag": "footer",
+      "top": 7442,
+      "height": 379,
+      "words": 17,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "DevTrace",
+       "size": 56,
+       "tag": "p"
+      },
+      "left": 21,
+      "right": 21,
+      "textLeft": 21,
+      "textRight": 21,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Every request leaves a trace.",
+      "size": 40,
+      "top": 104,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 42
+     }
+    ],
+    "leftBlocks": 42,
+    "bodySize": 16,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "E:\\code\\DevTrace\\Platform\\frontend\\.taste-skill\\inspect\\desktop-fold.jpg",
+   "pages": [
+    "E:\\code\\DevTrace\\Platform\\frontend\\.taste-skill\\inspect\\desktop-page-01.jpg",
+    "E:\\code\\DevTrace\\Platform\\frontend\\.taste-skill\\inspect\\desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "E:\\code\\DevTrace\\Platform\\frontend\\.taste-skill\\inspect\\tablet-fold.jpg",
+   "pages": [
+    "E:\\code\\DevTrace\\Platform\\frontend\\.taste-skill\\inspect\\tablet-page-01.jpg",
+    "E:\\code\\DevTrace\\Platform\\frontend\\.taste-skill\\inspect\\tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "E:\\code\\DevTrace\\Platform\\frontend\\.taste-skill\\inspect\\mobile-fold.jpg",
+   "pages": [
+    "E:\\code\\DevTrace\\Platform\\frontend\\.taste-skill\\inspect\\mobile-page-01.jpg",
+    "E:\\code\\DevTrace\\Platform\\frontend\\.taste-skill\\inspect\\mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}
