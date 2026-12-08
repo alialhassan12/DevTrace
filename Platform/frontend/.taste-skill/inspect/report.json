@@ -1,6 +1,6 @@
 {
  "url": "http://localhost:3000",
- "at": "2026-12-07T13:46:32.620Z",
+ "at": "2026-12-08T08:15:34.229Z",
  "allow": [
   "few-pictures",
   "size-count",
@@ -11,18 +11,19 @@
    "width": 1440,
    "height": 900,
    "load": "load",
-   "screens": 6,
+   "screens": 7,
    "filled": [
-    0.48,
-    0.39,
+    0.49,
+    0.33,
     0.61,
-    0.51,
-    0.93,
-    0.68
+    0.53,
+    0.86,
+    0.69,
+    0.69
    ],
    "motion": {
-    "elements": 86,
-    "css": 25,
+    "elements": 83,
+    "css": 22,
     "transitions": 0,
     "scripted": 61,
     "videos": 0,
@@ -34,9 +35,9 @@
      "h": 900
     },
     "page": {
-     "height": 5388,
+     "height": 5408,
      "screens": 6,
-     "words": 951,
+     "words": 957,
      "img": 0,
      "video": 0,
      "canvas": 0,
@@ -107,7 +108,7 @@
       "kind": "heading"
      },
      {
-      "text": "389",
+      "text": "386",
       "words": 1,
       "chars": 3,
       "lines": 1,
@@ -123,12 +124,12 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.18,
-      "top": 630,
+      "top": 600,
       "tag": "p",
       "kind": "statement"
      },
      {
-      "text": "214ms",
+      "text": "193ms",
       "words": 1,
       "chars": 5,
       "lines": 1,
@@ -144,7 +145,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.18,
-      "top": 630,
+      "top": 600,
       "tag": "p",
       "kind": "statement"
      },
@@ -165,7 +166,7 @@
       "align": "left",
       "position": "right",
       "widthRatio": 0.18,
-      "top": 630,
+      "top": 600,
       "tag": "p",
       "kind": "statement"
      },
@@ -186,14 +187,14 @@
       "align": "left",
       "position": "right",
       "widthRatio": 0.18,
-      "top": 630,
+      "top": 600,
       "tag": "p",
       "kind": "statement"
      },
      {
-      "text": "Mount it once, then forget it.",
+      "text": "Wire it once, then watch it.",
       "words": 6,
-      "chars": 30,
+      "chars": 28,
       "lines": 2,
       "size": 49.6,
       "vw": 3.4,
@@ -207,7 +208,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.38,
-      "top": 1514,
+      "top": 1485,
       "tag": "h2",
       "kind": "heading"
      },
@@ -228,7 +229,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.38,
-      "top": 2460,
+      "top": 2504,
       "tag": "h2",
       "kind": "heading"
      },
@@ -249,7 +250,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.31,
-      "top": 3167,
+      "top": 3211,
       "tag": "h2",
       "kind": "heading"
      },
@@ -270,14 +271,14 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.47,
-      "top": 3797,
+      "top": 3841,
       "tag": "h2",
       "kind": "heading"
      },
      {
-      "text": "One line, then one import.",
-      "words": 5,
-      "chars": 26,
+      "text": "Start with the SDK.",
+      "words": 4,
+      "chars": 19,
       "lines": 2,
       "size": 57.6,
       "vw": 4,
@@ -291,7 +292,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.31,
-      "top": 4546,
+      "top": 4577,
       "tag": "h2",
       "kind": "heading"
      },
@@ -312,7 +313,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.8,
-      "top": 5126,
+      "top": 5146,
       "tag": "p",
       "kind": "statement"
      }
@@ -341,6 +342,7 @@
      ],
      "familyCount": 2,
      "sizes": [
+      11,
       12,
       13,
       14,
@@ -354,7 +356,7 @@
       72,
       207
      ],
-     "sizeCount": 12,
+     "sizeCount": 13,
      "notLoaded": [],
      "body": {
       "font": "Space Grotesk",
@@ -381,7 +383,7 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0.01,
-     "centerShare": 0.01,
+     "centerShare": 0.02,
      "smallText": 0
     },
     "eyebrows": [],
@@ -406,7 +408,7 @@
       },
       {
        "color": "#1b2022",
-       "top": 555,
+       "top": 525,
        "hsl": {
         "h": 197,
         "s": 0.11,
@@ -415,7 +417,7 @@
       },
       {
        "color": "#121617",
-       "top": 562,
+       "top": 532,
        "hsl": {
         "h": 192,
         "s": 0.12,
@@ -424,7 +426,7 @@
       },
       {
        "color": "#9ae600",
-       "top": 4413,
+       "top": 4457,
        "hsl": {
         "h": 80,
         "s": 1,
@@ -439,11 +441,11 @@
       },
       {
        "color": "#9ca8ab",
-       "share": 0.16
+       "share": 0.17
       },
       {
        "color": "#fafbfb",
-       "share": 0.1
+       "share": 0.09
       },
       {
        "color": "#090b0c",
@@ -466,7 +468,7 @@
      "lowContrast": []
     },
     "buttons": {
-     "count": 3,
+     "count": 4,
      "inHero": 3,
      "radius": "pill",
      "height": 36,
@@ -475,8 +477,8 @@
      "mono": 0,
      "upper": 0,
      "heroLabels": [
-      "Install",
-      "Install the SDK",
+      "Create account",
+      "Create account",
       "Pause"
      ]
     },
@@ -503,7 +505,7 @@
     },
     "heroMedia": [],
     "nav": {
-     "links": 6,
+     "links": 7,
      "fixed": false,
      "height": 64,
      "floatingPill": false,
@@ -511,7 +513,6 @@
     },
     "fontsLoaded": [
      "space grotesk",
-     "space grotesk fallback",
      "geist",
      "geist mono",
      "__nextjs-geist"
@@ -522,7 +523,7 @@
      "w": 1440,
      "h": 900
     },
-    "pageH": 5388,
+    "pageH": 5408,
     "margins": {
      "left": 144,
      "right": 148
@@ -532,10 +533,10 @@
       "sel": "section#console.shell.pb-16",
       "tag": "section",
       "top": 64,
-      "height": 1338,
-      "words": 235,
+      "height": 1309,
+      "words": 249,
       "media": 0,
-      "middle": 40,
+      "middle": 0,
       "heading": {
        "text": "Every request leaves a trace.",
        "size": 72,
@@ -554,13 +555,13 @@
      {
       "sel": "section#how.shell.py-20",
       "tag": "section",
-      "top": 1402,
-      "height": 946,
-      "words": 198,
+      "top": 1373,
+      "height": 1019,
+      "words": 193,
       "media": 0,
-      "middle": 58,
+      "middle": 48,
       "heading": {
-       "text": "Mount it once, then forget it.",
+       "text": "Wire it once, then watch it.",
        "size": 50,
        "tag": "h2"
       },
@@ -577,11 +578,11 @@
      {
       "sel": "section#what.bg-muted/50",
       "tag": "section",
-      "top": 2348,
+      "top": 2392,
       "height": 706,
-      "words": 158,
+      "words": 155,
       "media": 0,
-      "middle": 96,
+      "middle": 74,
       "heading": {
        "text": "What it keeps.",
        "size": 50,
@@ -600,9 +601,9 @@
      {
       "sel": "section#limits.shell.py-20",
       "tag": "section",
-      "top": 3055,
+      "top": 3099,
       "height": 630,
-      "words": 64,
+      "words": 62,
       "media": 0,
       "middle": 188,
       "heading": {
@@ -623,9 +624,9 @@
      {
       "sel": "section#questions.bg-muted/50",
       "tag": "section",
-      "top": 3685,
+      "top": 3729,
       "height": 729,
-      "words": 220,
+      "words": 219,
       "media": 0,
       "middle": 55,
       "heading": {
@@ -634,9 +635,9 @@
        "tag": "h2"
       },
       "left": 144,
-      "right": 159,
+      "right": 160,
       "textLeft": 144,
-      "textRight": 159,
+      "textRight": 160,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -646,13 +647,13 @@
      {
       "sel": "section#install.on-lime",
       "tag": "section",
-      "top": 4413,
-      "height": 540,
-      "words": 77,
+      "top": 4457,
+      "height": 516,
+      "words": 75,
       "media": 0,
-      "middle": 240,
+      "middle": 165,
       "heading": {
-       "text": "One line, then one import.",
+       "text": "Start with the SDK.",
        "size": 58,
        "tag": "h2"
       },
@@ -669,9 +670,9 @@
      {
       "sel": "footer.shell.pb-10",
       "tag": "footer",
-      "top": 4953,
+      "top": 4973,
       "height": 435,
-      "words": 17,
+      "words": 18,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -719,12 +720,12 @@
     "stage": false,
     "explains": true,
     "slivers": [],
-    "voidShare": 0.16,
+    "voidShare": 0.13,
     "voidBox": {
-     "x": 660,
+     "x": 720,
      "y": 120,
-     "w": 420,
-     "h": 480
+     "w": 720,
+     "h": 240
     }
    },
    "app": null,
@@ -736,17 +737,17 @@
    "load": "load",
    "screens": 7,
    "filled": [
-    0.5,
-    0.45,
-    0.56,
-    0.73,
     0.59,
-    0.94,
+    0.45,
+    0.53,
+    0.79,
+    0.6,
+    0.96,
     0.73
    ],
    "motion": {
-    "elements": 87,
-    "css": 26,
+    "elements": 83,
+    "css": 22,
     "transitions": 0,
     "scripted": 61,
     "videos": 0,
@@ -758,9 +759,9 @@
      "h": 1024
     },
     "page": {
-     "height": 6581,
+     "height": 6571,
      "screens": 6.4,
-     "words": 950,
+     "words": 956,
      "img": 0,
      "video": 0,
      "canvas": 0,
@@ -847,7 +848,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.19,
-      "top": 631,
+      "top": 619,
       "tag": "p",
       "kind": "statement"
      },
@@ -868,7 +869,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.19,
-      "top": 631,
+      "top": 619,
       "tag": "p",
       "kind": "statement"
      },
@@ -889,7 +890,7 @@
       "align": "left",
       "position": "right",
       "widthRatio": 0.19,
-      "top": 631,
+      "top": 619,
       "tag": "p",
       "kind": "statement"
      },
@@ -910,14 +911,14 @@
       "align": "left",
       "position": "right",
       "widthRatio": 0.19,
-      "top": 631,
+      "top": 619,
       "tag": "p",
       "kind": "statement"
      },
      {
-      "text": "Mount it once, then forget it.",
+      "text": "Wire it once, then watch it.",
       "words": 6,
-      "chars": 30,
+      "chars": 28,
       "lines": 1,
       "size": 32,
       "vw": 4.2,
@@ -931,7 +932,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.91,
-      "top": 1973,
+      "top": 1964,
       "tag": "h2",
       "kind": "heading"
      },
@@ -952,7 +953,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.91,
-      "top": 3054,
+      "top": 3094,
       "tag": "h2",
       "kind": "heading"
      },
@@ -973,7 +974,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.91,
-      "top": 3895,
+      "top": 3935,
       "tag": "h2",
       "kind": "heading"
      },
@@ -994,14 +995,14 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.88,
-      "top": 4666,
+      "top": 4706,
       "tag": "h2",
       "kind": "heading"
      },
      {
-      "text": "One line, then one import.",
-      "words": 5,
-      "chars": 26,
+      "text": "Start with the SDK.",
+      "words": 4,
+      "chars": 19,
       "lines": 1,
       "size": 35.3,
       "vw": 4.6,
@@ -1015,7 +1016,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.67,
-      "top": 5558,
+      "top": 5573,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1036,7 +1037,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.91,
-      "top": 6397,
+      "top": 6387,
       "tag": "p",
       "kind": "statement"
      }
@@ -1065,6 +1066,7 @@
      ],
      "familyCount": 2,
      "sizes": [
+      11,
       12,
       13,
       14,
@@ -1078,7 +1080,7 @@
       43,
       111
      ],
-     "sizeCount": 12,
+     "sizeCount": 13,
      "notLoaded": [],
      "body": {
       "font": "Space Grotesk",
@@ -1105,7 +1107,7 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0.01,
-     "centerShare": 0.01,
+     "centerShare": 0.02,
      "smallText": 0
     },
     "eyebrows": [],
@@ -1130,7 +1132,7 @@
       },
       {
        "color": "#1b2022",
-       "top": 556,
+       "top": 544,
        "hsl": {
         "h": 197,
         "s": 0.11,
@@ -1139,7 +1141,7 @@
       },
       {
        "color": "#121617",
-       "top": 563,
+       "top": 551,
        "hsl": {
         "h": 192,
         "s": 0.12,
@@ -1148,7 +1150,7 @@
       },
       {
        "color": "#9ae600",
-       "top": 5446,
+       "top": 5461,
        "hsl": {
         "h": 80,
         "s": 1,
@@ -1167,7 +1169,7 @@
       },
       {
        "color": "#fafbfb",
-       "share": 0.1
+       "share": 0.09
       },
       {
        "color": "#090b0c",
@@ -1190,7 +1192,7 @@
      "lowContrast": []
     },
     "buttons": {
-     "count": 3,
+     "count": 4,
      "inHero": 3,
      "radius": "pill",
      "height": 36,
@@ -1199,8 +1201,8 @@
      "mono": 0,
      "upper": 0,
      "heroLabels": [
-      "Install",
-      "Install the SDK",
+      "Create account",
+      "Create account",
       "Pause"
      ]
     },
@@ -1227,7 +1229,7 @@
     },
     "heroMedia": [],
     "nav": {
-     "links": 5,
+     "links": 6,
      "fixed": false,
      "height": 64,
      "floatingPill": false,
@@ -1245,7 +1247,7 @@
      "w": 768,
      "h": 1024
     },
-    "pageH": 6581,
+    "pageH": 6571,
     "margins": {
      "left": 35,
      "right": 44
@@ -1255,8 +1257,8 @@
       "sel": "section#console.shell.pb-16",
       "tag": "section",
       "top": 64,
-      "height": 1797,
-      "words": 238,
+      "height": 1788,
+      "words": 249,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -1277,13 +1279,13 @@
      {
       "sel": "section#how.shell.py-20",
       "tag": "section",
-      "top": 1861,
-      "height": 1081,
-      "words": 198,
+      "top": 1852,
+      "height": 1131,
+      "words": 193,
       "media": 0,
       "middle": 0,
       "heading": {
-       "text": "Mount it once, then forget it.",
+       "text": "Wire it once, then watch it.",
        "size": 32,
        "tag": "h2"
       },
@@ -1300,9 +1302,9 @@
      {
       "sel": "section#what.bg-muted/50",
       "tag": "section",
-      "top": 2942,
+      "top": 2982,
       "height": 841,
-      "words": 158,
+      "words": 155,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -1323,9 +1325,9 @@
      {
       "sel": "section#limits.shell.py-20",
       "tag": "section",
-      "top": 3783,
+      "top": 3823,
       "height": 771,
-      "words": 64,
+      "words": 62,
       "media": 0,
       "middle": 24,
       "heading": {
@@ -1346,9 +1348,9 @@
      {
       "sel": "section#questions.bg-muted/50",
       "tag": "section",
-      "top": 4554,
-      "height": 893,
-      "words": 220,
+      "top": 4594,
+      "height": 867,
+      "words": 219,
       "media": 0,
       "middle": 23,
       "heading": {
@@ -1357,9 +1359,9 @@
        "tag": "h2"
       },
       "left": 35,
-      "right": 41,
+      "right": 45,
       "textLeft": 35,
-      "textRight": 41,
+      "textRight": 45,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -1369,13 +1371,13 @@
      {
       "sel": "section#install.on-lime",
       "tag": "section",
-      "top": 5446,
-      "height": 777,
-      "words": 77,
+      "top": 5461,
+      "height": 753,
+      "words": 75,
       "media": 0,
-      "middle": 190,
+      "middle": 164,
       "heading": {
-       "text": "One line, then one import.",
+       "text": "Start with the SDK.",
        "size": 35,
        "tag": "h2"
       },
@@ -1392,9 +1394,9 @@
      {
       "sel": "footer.shell.pb-10",
       "tag": "footer",
-      "top": 6224,
+      "top": 6214,
       "height": 357,
-      "words": 17,
+      "words": 18,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -1450,20 +1452,20 @@
    "load": "load",
    "screens": 10,
    "filled": [
-    0.48,
+    0.5,
     0.75,
-    0.54,
-    0.69,
-    0.86,
-    0.63,
-    0.74,
+    0.56,
+    0.66,
+    0.84,
+    0.75,
+    0.72,
     0.99,
-    0.81,
-    0.71
+    0.87,
+    0.67
    ],
    "motion": {
-    "elements": 89,
-    "css": 28,
+    "elements": 85,
+    "css": 24,
     "transitions": 0,
     "scripted": 61,
     "videos": 0,
@@ -1475,9 +1477,9 @@
      "h": 844
     },
     "page": {
-     "height": 7812,
+     "height": 7823,
      "screens": 9.3,
-     "words": 919,
+     "words": 925,
      "img": 0,
      "video": 0,
      "canvas": 0,
@@ -1548,7 +1550,7 @@
       "kind": "heading"
      },
      {
-      "text": "377",
+      "text": "379",
       "words": 1,
       "chars": 3,
       "lines": 1,
@@ -1564,12 +1566,12 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.37,
-      "top": 665,
+      "top": 664,
       "tag": "p",
       "kind": "statement"
      },
      {
-      "text": "201ms",
+      "text": "193ms",
       "words": 1,
       "chars": 5,
       "lines": 1,
@@ -1585,12 +1587,12 @@
       "align": "left",
       "position": "right",
       "widthRatio": 0.37,
-      "top": 665,
+      "top": 664,
       "tag": "p",
       "kind": "statement"
      },
      {
-      "text": "2.4%",
+      "text": "2.1%",
       "words": 1,
       "chars": 4,
       "lines": 1,
@@ -1606,12 +1608,12 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.37,
-      "top": 735,
+      "top": 734,
       "tag": "p",
       "kind": "statement"
      },
      {
-      "text": "9",
+      "text": "8",
       "words": 1,
       "chars": 1,
       "lines": 1,
@@ -1627,14 +1629,14 @@
       "align": "left",
       "position": "right",
       "widthRatio": 0.37,
-      "top": 735,
+      "top": 734,
       "tag": "p",
       "kind": "statement"
      },
      {
-      "text": "Mount it once, then forget it.",
+      "text": "Wire it once, then watch it.",
       "words": 6,
-      "chars": 30,
+      "chars": 28,
       "lines": 2,
       "size": 32,
       "vw": 8.2,
@@ -1648,7 +1650,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 2029,
+      "top": 2049,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1669,7 +1671,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 3621,
+      "top": 3665,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1690,7 +1692,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 4720,
+      "top": 4790,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1711,15 +1713,15 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 5414,
+      "top": 5484,
       "tag": "h2",
       "kind": "heading"
      },
      {
-      "text": "One line, then one import.",
-      "words": 5,
-      "chars": 26,
-      "lines": 2,
+      "text": "Start with the SDK.",
+      "words": 4,
+      "chars": 19,
+      "lines": 1,
       "size": 35.2,
       "vw": 9,
       "font": "Space Grotesk",
@@ -1732,7 +1734,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 6774,
+      "top": 6844,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1753,7 +1755,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 7607,
+      "top": 7618,
       "tag": "p",
       "kind": "statement"
      }
@@ -1782,6 +1784,7 @@
      ],
      "familyCount": 2,
      "sizes": [
+      11,
       12,
       13,
       14,
@@ -1794,7 +1797,7 @@
       40,
       56
      ],
-     "sizeCount": 11,
+     "sizeCount": 12,
      "notLoaded": [],
      "body": {
       "font": "Space Grotesk",
@@ -1821,7 +1824,7 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0.01,
-     "centerShare": 0.01,
+     "centerShare": 0.02,
      "smallText": 0
     },
     "eyebrows": [],
@@ -1846,7 +1849,7 @@
       },
       {
        "color": "#1b2022",
-       "top": 590,
+       "top": 589,
        "hsl": {
         "h": 197,
         "s": 0.11,
@@ -1855,7 +1858,7 @@
       },
       {
        "color": "#121617",
-       "top": 597,
+       "top": 596,
        "hsl": {
         "h": 192,
         "s": 0.12,
@@ -1864,7 +1867,7 @@
       },
       {
        "color": "#9ae600",
-       "top": 6694,
+       "top": 6764,
        "hsl": {
         "h": 80,
         "s": 1,
@@ -1879,11 +1882,11 @@
       },
       {
        "color": "#9ca8ab",
-       "share": 0.12
+       "share": 0.13
       },
       {
        "color": "#fafbfb",
-       "share": 0.1
+       "share": 0.09
       },
       {
        "color": "#090b0c",
@@ -1906,7 +1909,7 @@
      "lowContrast": []
     },
     "buttons": {
-     "count": 3,
+     "count": 4,
      "inHero": 3,
      "radius": "pill",
      "height": 36,
@@ -1915,8 +1918,8 @@
      "mono": 0,
      "upper": 0,
      "heroLabels": [
-      "Install",
-      "Install the SDK",
+      "Create account",
+      "Create account",
       "Pause"
      ]
     },
@@ -1943,7 +1946,7 @@
     },
     "heroMedia": [],
     "nav": {
-     "links": 2,
+     "links": 3,
      "fixed": false,
      "height": 64,
      "floatingPill": false,
@@ -1961,7 +1964,7 @@
      "w": 390,
      "h": 844
     },
-    "pageH": 7812,
+    "pageH": 7823,
     "margins": {
      "left": 20,
      "right": 20
@@ -1971,8 +1974,8 @@
       "sel": "section#console.shell.pb-16",
       "tag": "section",
       "top": 64,
-      "height": 1885,
-      "words": 219,
+      "height": 1905,
+      "words": 231,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -1993,13 +1996,13 @@
      {
       "sel": "section#how.shell.py-20",
       "tag": "section",
-      "top": 1949,
-      "height": 1591,
-      "words": 198,
+      "top": 1969,
+      "height": 1615,
+      "words": 193,
       "media": 0,
       "middle": 0,
       "heading": {
-       "text": "Mount it once, then forget it.",
+       "text": "Wire it once, then watch it.",
        "size": 32,
        "tag": "h2"
       },
@@ -2016,9 +2019,9 @@
      {
       "sel": "section#what.bg-muted/50",
       "tag": "section",
-      "top": 3541,
-      "height": 1099,
-      "words": 158,
+      "top": 3585,
+      "height": 1125,
+      "words": 155,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -2027,9 +2030,9 @@
        "tag": "h2"
       },
       "left": 20,
-      "right": 24,
+      "right": 22,
       "textLeft": 20,
-      "textRight": 24,
+      "textRight": 22,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -2039,9 +2042,9 @@
      {
       "sel": "section#limits.shell.py-20",
       "tag": "section",
-      "top": 4640,
+      "top": 4710,
       "height": 695,
-      "words": 55,
+      "words": 53,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -2062,37 +2065,14 @@
      {
       "sel": "section#questions.bg-muted/50",
       "tag": "section",
-      "top": 5334,
+      "top": 5404,
       "height": 1359,
-      "words": 220,
+      "words": 219,
       "media": 0,
       "middle": 0,
       "heading": {
        "text": "Before the first request.",
        "size": 32,
-       "tag": "h2"
-      },
-      "left": 20,
-      "right": 20,
-      "textLeft": 20,
-      "textRight": 20,
-      "fullBleed": false,
-      "footer": false,
-      "hero": false,
-      "continues": false,
-      "pinned": false
-     },
-     {
-      "sel": "section#install.on-lime",
-      "tag": "section",
-      "top": 6694,
-      "height": 772,
-      "words": 77,
-      "media": 0,
-      "middle": 0,
-      "heading": {
-       "text": "One line, then one import.",
-       "size": 35,
        "tag": "h2"
       },
       "left": 20,
@@ -2106,11 +2086,34 @@
       "pinned": false
      },
      {
+      "sel": "section#install.on-lime",
+      "tag": "section",
+      "top": 6764,
+      "height": 714,
+      "words": 75,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Start with the SDK.",
+       "size": 35,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
       "sel": "footer.shell.pb-10",
       "tag": "footer",
-      "top": 7466,
+      "top": 7477,
       "height": 346,
-      "words": 16,
+      "words": 17,
       "media": 0,
       "middle": 0,
       "heading": {

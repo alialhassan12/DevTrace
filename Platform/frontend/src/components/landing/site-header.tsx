@@ -1,4 +1,4 @@
-import { ThemeToggle } from "./theme-toggle";
+import { ThemeToggle } from "../theme-toggle";
 
 const links = [
   { href: "#console", label: "Console" },
@@ -44,10 +44,16 @@ export function SiteHeader() {
         <div className="flex items-center gap-1.5">
           <ThemeToggle />
           <a
-            href="#install"
+            href="/auth/login"
+            className="inline-flex h-9 items-center rounded-full px-3 text-[14px] font-medium text-foreground transition-colors hover:bg-muted sm:px-4"
+          >
+            Log in
+          </a>
+          <a
+            href="/auth/signup"
             className="inline-flex h-9 items-center rounded-full bg-primary px-4 text-[14px] font-medium text-primary-foreground transition-[filter] hover:brightness-95"
           >
-            Install
+            Create account
           </a>
         </div>
       </div>

@@ -34,15 +34,15 @@ export function SiteFooter() {
         </p>
 
         <div className="mt-8 flex flex-col items-center gap-2 text-center text-[13px] leading-6 text-muted-foreground sm:flex-row sm:justify-center sm:gap-3">
-          <p>Node.js and Express SDK</p>
-          <span aria-hidden="true" className="hidden sm:inline">
-            ·
-          </span>
-          <p>Version 0.1.0</p>
+          <p>Request tracing for your apps</p>
           <span aria-hidden="true" className="hidden sm:inline">
             ·
           </span>
           <p>Event schema v1</p>
+          <span aria-hidden="true" className="hidden sm:inline">
+            ·
+          </span>
+          <p>Version 0.1.0</p>
         </div>
       </div>
     </footer>

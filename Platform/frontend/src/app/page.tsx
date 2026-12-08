@@ -1,56 +1,23 @@
 import { CopyButton } from "../components/copy-button";
-import { DashboardDemo } from "../components/dashboard-demo";
-import { SiteFooter } from "../components/site-footer";
-import { SiteHeader } from "../components/site-header";
+import { DashboardDemo } from "../components/landing/dashboard-demo";
+import { HowItWorks } from "../components/landing/how-it-works";
+import { SiteFooter } from "../components/landing/site-footer";
+import { SiteHeader } from "../components/landing/site-header";
 
 const specs = [
-  { key: "Runtime", value: "Node 18+" },
-  { key: "Framework", value: "Express 4 and 5" },
-  { key: "Transport", value: "HTTP, batched" },
-];
-
-const steps = [
-  {
-    title: "Create the tracer",
-    code: `import { devTrace } from "@devtrace/node-express";
-
-const tracer = devTrace({
-  apiKey: process.env.DEVTRACE_API_KEY!,
-  serviceName: "orders-api",
-});`,
-    body: "One tracer per process. It owns the queue, the flush timer and the retry budget, so it is created once, not per request.",
-  },
-  {
-    title: "Mount it before the routes",
-    code: `const app = express();
-
-app.use(tracer);
-app.get("/orders/:id", handler);`,
-    body: "Every request that reaches a handler from here on is timed. The event is written when the response closes, with the status the client actually received.",
-  },
-  {
-    title: "Attach what Express catches",
-    code: `app.use(devTraceErrorHandler());`,
-    body: "Mount it after the routes. An error that reaches Express error handling is attached to the event that produced it, stack and all.",
-  },
-  {
-    title: "Drain on your own signal",
-    code: `process.on("SIGTERM", async () => {
-  await tracer.shutdown(5000);
-  server.close();
-});`,
-    body: "Your handler, your deadline. Shutdown stops new events, clears the timer and sends what is queued. The SDK never installs a signal listener of its own.",
-  },
+  { key: "Per request", value: "One structured event" },
+  { key: "Delivery", value: "Batched, after response" },
+  { key: "Visibility", value: "Live in your dashboard" },
 ];
 
 const capabilities = [
   {
     title: "One event for every request.",
-    body: "Method, matched route, status, duration, request id, runtime and host. Written when the response closes, so the numbers are the ones the client received.",
+    body: "Method, route, status, duration, request id, runtime and host. Written when the response closes, so the numbers are the ones the client received.",
   },
   {
     title: "The response leaves first.",
-    body: "The event is queued on the finish and close events and sent over a separate connection. Your handler never waits for the collector.",
+    body: "The event is queued when the response finishes and sent over a separate connection. Your handler never waits for the collector.",
   },
   {
     title: "Fifty events, or five seconds.",
@@ -92,7 +59,7 @@ const questions = [
   },
   {
     q: "What is inside an event?",
-    a: "Method, path, matched route, status, duration, request and response sizes, request id, outcome, SDK and host details, and the error if one reached Express. Schema version 1, shared by every DevTrace SDK.",
+    a: "Method, path, matched route, status, duration, request and response sizes, request id, outcome, runtime and host details, and the error when one was captured. Schema version 1, shared across DevTrace SDKs.",
   },
   {
     q: "Does it capture bodies or headers?",
@@ -100,7 +67,7 @@ const questions = [
   },
   {
     q: "How does it stop?",
-    a: "Call tracer.shutdown(ms) from your own SIGTERM or SIGINT handler. It stops accepting events, clears the interval and sends whatever is queued before the deadline. There is no hidden process hook.",
+    a: "Call shutdown with a deadline from your own signal handler. It stops accepting events, clears the timer and sends whatever is queued before the process exits. No hidden process hooks.",
   },
 ];
 
@@ -116,23 +83,23 @@ export default function Home() {
               <h1 className="max-w-[18ch] text-[clamp(2.5rem,5.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]">
                 Every request leaves a trace.
               </h1>
-              <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-foreground/75 md:text-[18px]">
-                DevTrace is Express middleware. It writes one structured event
-                per request — method, route, status, duration — and sends them to
-                your collector in batches, after the response has gone.
+              <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-foreground/75 md:text-[18px]">
+                DevTrace records one structured event for every request your app
+                handles — route, status, duration, errors — and sends it to your
+                dashboard in batches, after the response is already gone.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-2.5">
                 <a
-                  href="#install"
-                  className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-[14.5px] font-medium text-primary-foreground transition-[filter] hover:brightness-95"
+                  href="/auth/signup"
+                  className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-[15px] font-medium text-primary-foreground transition-[filter] hover:brightness-95"
                 >
-                  Install the SDK
+                  Create account
                 </a>
                 <a
                   href="#how"
-                  className="inline-flex h-11 items-center rounded-full px-4 text-[14.5px] font-medium text-foreground transition-colors hover:bg-muted"
+                  className="inline-flex h-11 items-center rounded-full px-4 text-[15px] font-medium text-foreground transition-colors hover:bg-muted"
                 >
-                  Read the setup
+                  See how it works
                 </a>
               </div>
             </div>
@@ -153,8 +120,8 @@ export default function Home() {
           <div className="rise mt-12 md:mt-16">
             <DashboardDemo />
             <p className="mt-3 text-[13px] leading-5 text-muted-foreground">
-              Simulated traffic, real batching arithmetic: 50 events or five
-              seconds, whichever lands first.
+              A live view of the same events your app would send. Simulated
+              traffic, real batching: 50 events or five seconds.
             </p>
           </div>
         </div>
@@ -164,27 +131,16 @@ export default function Home() {
         <div className="frame">
           <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
             <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-semibold leading-[1.02] tracking-tight lg:col-span-6">
-              Mount it once, then forget it.
+              Wire it once, then watch it.
             </h2>
             <p className="max-w-md text-[16px] leading-relaxed text-foreground/75 lg:col-span-5 lg:col-start-8 lg:justify-self-end">
-              Four pieces of wiring, in an order that matters. The middleware
-              times the request, the error handler catches what escalates, and
-              shutdown drains the queue before the process goes.
+              A small SDK sits in your app, records each request, and delivers
+              events to DevTrace. The dashboard above is where they end up.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
-            {steps.map((step) => (
-              <div key={step.title} className="rise min-w-0">
-                <h3 className="text-[16px] font-medium">{step.title}</h3>
-                <pre className="mt-3 max-w-full overflow-x-auto rounded-2xl bg-muted p-4 font-mono text-[12.5px] leading-6 text-foreground">
-                  <code>{step.code}</code>
-                </pre>
-                <p className="mt-3 text-[16px] leading-relaxed text-foreground/70">
-                  {step.body}
-                </p>
-              </div>
-            ))}
+          <div className="mt-10">
+            <HowItWorks />
           </div>
         </div>
       </section>
@@ -225,8 +181,8 @@ export default function Home() {
               The defaults, in full.
             </h2>
             <p className="mt-4 max-w-sm text-[16px] leading-relaxed text-foreground/75">
-              Every value below is an option on devTrace(), except the two that
-              are fixed on purpose.
+              Every value below is configurable, except the two that are fixed
+              on purpose.
             </p>
           </div>
 
@@ -294,15 +250,15 @@ export default function Home() {
           <div className="frame grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
             <div className="lg:col-span-5">
               <h2 className="max-w-lg text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold leading-[0.98] tracking-tight">
-                One line, then one import.
+                Start with the SDK.
               </h2>
               <p className="mt-5 max-w-md text-[16px] leading-relaxed text-foreground/75">
-                The package is not on npm yet, so point npm at the folder in the
-                repo. Everything after that is ordinary Express.
+                Install the package, pass your key, and mount the tracer. The
+                first event shows up in the dashboard as soon as traffic flows.
               </p>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-foreground/70">
-                Import the tracer, pass your key, and mount it before the routes.
-                The endpoint defaults to your local collector.
+                This first SDK targets Express; Laravel and ASP.NET are on the
+                way. The endpoint defaults to your local collector.
               </p>
             </div>
 
@@ -318,8 +274,7 @@ export default function Home() {
               </div>
 
               <pre className="mt-3 overflow-x-auto rounded-2xl bg-foreground/[0.07] p-4 font-mono text-[12px] leading-6 text-foreground sm:text-[12.5px]">
-                <code>{`import { devTrace } from
-  "@devtrace/node-express";
+                <code>{`import { devTrace } from "@devtrace/node-express";
 
 const tracer = devTrace({
   apiKey: process.env.DEVTRACE_API_KEY!,
