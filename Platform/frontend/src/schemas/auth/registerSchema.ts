@@ -14,7 +14,7 @@ export const registerSchema = z.object({
     .regex(/\d/, "Include at least one number."),
 });
 
-export type RegisterValues = z.infer<typeof registerSchema>;
+export type RegisterFormData = z.infer<typeof registerSchema>;
 
 /** The same three rules as the schema, written for the checklist under the field. */
 export function passwordChecks(password: string) {

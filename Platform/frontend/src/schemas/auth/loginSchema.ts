@@ -5,4 +5,4 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Enter your password."),
 });
 
-export type LoginValues = z.infer<typeof loginSchema>;
+export type LoginFormData = z.infer<typeof loginSchema>;

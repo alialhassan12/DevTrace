@@ -8,7 +8,7 @@ export function AuthSubmit({
   children,
   className,
   ...props
-}: ComponentProps<"button">) {
+}: ComponentProps<"button">)    {
   return (
     <button
       type="submit"

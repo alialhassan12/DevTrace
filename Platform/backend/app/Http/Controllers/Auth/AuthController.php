@@ -17,6 +17,17 @@ class AuthController extends Controller
             "password" => ["required", "string", "min:6", "max:255"],
         ]);
 
+        $user = User::where("email", $validated["email"])->first();
+
+        if ($user) {
+            return response()->json(
+                [
+                    "message" => "Email Already Exist",
+                ],
+                401,
+            );
+        }
+
         $user = User::create([
             "name" => $validated["name"],
             "email" => $validated["email"],

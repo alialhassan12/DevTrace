@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('login_providers', function (Blueprint $table) {
-            $table->uuid()->primary();
+            $table->uuid("id")->primary();
             $table->foreignUuid("user_id")->constrained("users")->cascadeOnDelete();
             $table->string("provider")->required();
             $table->string("provider_user_id")->required();

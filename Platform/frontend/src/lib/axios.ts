@@ -2,7 +2,11 @@ import axios from "axios";
 
 const axiosInstance = axios.create({
     baseURL: process.env.NEXT_PUBLIC_API_URL,
-    withCredentials: true,
+    // Auth is bearer-token based (see the request interceptor), so the browser
+    // does not need to send cookies. Leaving this true makes the browser require
+    // `Access-Control-Allow-Credentials: true` on every CORS response, which
+    // Laravel does not send while `supports_credentials` is false.
+    withCredentials: false,
     headers: {
         "Content-Type":"application/json",
         "Accept":"application/json"
