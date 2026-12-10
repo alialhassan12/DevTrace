@@ -36,4 +36,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(LoginProvider::class);
     }
+
+    public function projects()
+    {
+        return $this->hasMany(Project::class);
+    }
 }

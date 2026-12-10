@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\IngestionController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Middleware\IngestionGuard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::post("v1/ingest",[IngestionController::class,"ingest"]);
+Route::post("v1/ingest",[IngestionController::class,"ingest"])->middleware(IngestionGuard::class);
 
 Route::post("/auth/register",[AuthController::class,"register"]);
 Route::post("/auth/login",[AuthController::class,"login"]);
@@ -13,4 +15,8 @@ Route::post("/auth/login",[AuthController::class,"login"]);
 Route::middleware("auth:sanctum")->group(function(){
     Route::get("auth/me",[AuthController::class,"checkAuth"]);
     Route::get("auth/logout",[AuthController::class,"logout"]);
+
+    //projects
+    Route::get("projects",[ProjectController::class,"getProjects"]);
+    Route::post("projects",[ProjectController::class,"createProject"]);
 });
