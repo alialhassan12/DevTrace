@@ -33,7 +33,7 @@ export function LoginScreen() {
         try {
             const user = await login(data);
             if (user) {
-                router.replace("/");
+                router.replace("/console");
             }
         } catch (error) {
             setFormError(

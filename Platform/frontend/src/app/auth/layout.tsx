@@ -1,15 +1,6 @@
-"use client";
-
-import { useAuth } from "@/src/hooks/useAuth";
-import { redirect } from "next/navigation";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
+import { AuthGuard } from "@/src/components/auth/auth-guard";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
-    const { data: user, isError } = useAuth();
-
-    if (!isError && user) {
-        return redirect("/");
-    }
-
-    return children;
+    return <AuthGuard mode="guest">{children}</AuthGuard>;
 }

@@ -45,7 +45,7 @@ export function RegisterScreen() {
         try {
             const user = await registerAsync(data);
             if (user) {
-                router.replace("/");
+                router.replace("/console");
             }
         } catch (error) {
             setFormError(

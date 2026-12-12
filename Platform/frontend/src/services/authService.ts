@@ -1,4 +1,5 @@
 import axiosInstance from "../lib/axios";
+import { apiMessage, apiStatus } from "../lib/api-error";
 import { LoginFormData } from "../schemas/auth/loginSchema";
 import { RegisterFormData } from "../schemas/auth/registerSchema";
 
@@ -9,8 +10,8 @@ export const login = async (data: LoginFormData) => {
             localStorage.setItem("auth_token", response.data.token);
         }
         return response?.data?.user;
-    } catch (e: any) {
-        throw e?.response?.data?.message || "Something went wrong!";
+    } catch (error) {
+        throw apiMessage(error, "Something went wrong!");
     }
 };
 
@@ -21,17 +22,18 @@ export const register = async (data: RegisterFormData) => {
             localStorage.setItem("auth_token", response.data.token);
         }
         return response?.data?.user;
-    } catch (e: any) {
-        throw e?.response?.data?.message || "Something went wrong!";
+    } catch (error) {
+        throw apiMessage(error, "Something went wrong!");
     }
 };
 
 export const logout = async () => {
     try {
         await axiosInstance.post("/auth/logout");
+    } catch {
+        // A missing or already-expired token is still a local sign-out.
+    } finally {
         localStorage.removeItem("auth_token");
-    } catch (error: any) {
-        throw error?.response?.data?.message || "Something went wrong";
     }
 };
 
@@ -44,7 +46,12 @@ export const checkAuth = async () => {
 
         const response = await axiosInstance.get("/auth/me");
         return response?.data?.user;
-    } catch (error: any) {
-        throw error?.response?.data?.message || "Something went wrong";
+    } catch (error) {
+        // A rejected token can never work again; drop it so the next visit
+        // starts from a clean signed-out state instead of retrying it.
+        if (apiStatus(error) === 401) {
+            localStorage.removeItem("auth_token");
+        }
+        throw apiMessage(error, "Something went wrong");
     }
 };

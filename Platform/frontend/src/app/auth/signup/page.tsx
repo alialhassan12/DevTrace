@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { RegisterScreen } from "@/src/screens/auth/registerScreen";
 
+// The auth layout hides this screen for signed-in users, so Next's
+// instant-navigation validator can't walk this segment during prerender.
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Create account · DevTrace",
   description:

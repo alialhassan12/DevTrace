@@ -14,7 +14,7 @@ Route::post("/auth/login",[AuthController::class,"login"]);
 
 Route::middleware("auth:sanctum")->group(function(){
     Route::get("auth/me",[AuthController::class,"checkAuth"]);
-    Route::get("auth/logout",[AuthController::class,"logout"]);
+    Route::post("auth/logout",[AuthController::class,"logout"]);
 
     //projects
     Route::get("projects",[ProjectController::class,"getProjects"]);
