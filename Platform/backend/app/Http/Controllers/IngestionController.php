@@ -1,7 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
-use Illuminate\Support\Facades\Log;
+
+use App\Jobs\ProcessIngestionBatch;
 use Illuminate\Http\Request;
 
 class IngestionController extends Controller
@@ -10,14 +11,36 @@ class IngestionController extends Controller
     {
         $project = $request->attributes->get('project');
 
-        // Do not log headers: they include the Authorization bearer token.
-        Log::info('DevTrace ingestion received', [
-            'project_id' => $project?->id,
-            'payload' => $request->all(),
+        $validated = $request->validate([
+            'events' => ['required', 'array', 'min:1', 'max:1000'],
+            'events.*.event_id' => ['required', 'uuid'],
+            'events.*.schema_version' => ['required', 'integer', 'min:1'],
+            'events.*.timestamp' => ['required', 'date'],
+            'events.*.outcome' => ['required', 'in:completed,aborted,error'],
+            'events.*.request_id' => ['nullable', 'string', 'max:255'],
+            'events.*.request' => ['required', 'array'],
+            'events.*.request.method' => ['required', 'string', 'max:16'],
+            'events.*.request.path' => ['required', 'string', 'max:2048'],
+            'events.*.request.route' => ['nullable', 'string', 'max:2048'],
+            'events.*.request.size_bytes' => ['nullable', 'integer', 'min:0'],
+            'events.*.response' => ['required', 'array'],
+            'events.*.response.status_code' => ['nullable', 'integer', 'between:100,599'],
+            'events.*.response.duration_ms' => ['required', 'numeric', 'min:0'],
+            'events.*.response.size_bytes' => ['nullable', 'integer', 'min:0'],
+            'events.*.error' => ['nullable', 'array'],
+            'events.*.error.name' => ['nullable', 'string', 'max:255'],
+            'events.*.error.message' => ['nullable', 'string', 'max:4000'],
+            'events.*.error.stack' => ['nullable', 'string', 'max:4000'],
         ]);
 
+        ProcessIngestionBatch::dispatch(
+            projectId: $project->id,
+            events: $validated['events'],
+            receivedAt: now()->toIso8601String(),
+        );
+
         return response()->json([
-                'message' => 'Event received'
-            ], 202);
+            'message' => 'Event received',
+        ], 202);
     }
 }
