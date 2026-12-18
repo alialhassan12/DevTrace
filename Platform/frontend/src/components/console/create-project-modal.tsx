@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { KeyRound, TriangleAlert, X } from "lucide-react";
@@ -20,6 +21,7 @@ import type { CreatedProject } from "@/src/types/project";
  * in readable form.
  */
 export function CreateProjectModal({ onClose }: { onClose: () => void }) {
+    const router = useRouter();
     const panelRef = useRef<HTMLDivElement>(null);
     const isPendingRef = useRef(false);
     const [created, setCreated] = useState<CreatedProject | null>(null);
@@ -102,6 +104,12 @@ export function CreateProjectModal({ onClose }: { onClose: () => void }) {
     const close = () => {
         if (isPending) return;
         onClose();
+    };
+
+    const continueToOverview = () => {
+        if (!created) return;
+        onClose();
+        router.push(`/console/${created.id}/workspace/overview`);
     };
 
     const onSubmit = async (data: createProjectFormData) => {
@@ -193,10 +201,10 @@ export function CreateProjectModal({ onClose }: { onClose: () => void }) {
 
                         <button
                             type="button"
-                            onClick={onClose}
+                            onClick={continueToOverview}
                             className="mt-6 inline-flex h-10 w-full items-center justify-center rounded-full bg-primary px-5 text-[14px] font-medium text-primary-foreground transition-[filter] hover:brightness-95"
                         >
-                            Done
+                            Continue to overview
                         </button>
                     </div>
                 ) : (

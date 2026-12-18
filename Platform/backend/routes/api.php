@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\IngestionController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\Workspace\OverviewController;
 use App\Http\Middleware\IngestionGuard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -19,4 +20,6 @@ Route::middleware("auth:sanctum")->group(function(){
     //projects
     Route::get("projects",[ProjectController::class,"getProjects"]);
     Route::post("projects",[ProjectController::class,"createProject"]);
+
+    Route::get("/workspace/{projectId}/overview",[OverviewController::class,'show']);
 });

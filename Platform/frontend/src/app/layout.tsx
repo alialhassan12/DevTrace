@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google"; // taste-sk
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { QueryProvider } from "../providers/QueryProvider";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -43,7 +44,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
             <body className="min-h-full flex flex-col">
                 <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-                <QueryProvider>{children}</QueryProvider>
+                <QueryProvider>
+                    <TooltipProvider>{children}</TooltipProvider>
+                </QueryProvider>
             </body>
         </html>
     );

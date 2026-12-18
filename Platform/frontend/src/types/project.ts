@@ -12,7 +12,9 @@ export interface Project {
  * once — the API stores only its hash, so it can never be shown again.
  */
 export interface CreatedProject {
+    id: string;
     name: string;
+    slug: string;
     api_key: string;
 }
 

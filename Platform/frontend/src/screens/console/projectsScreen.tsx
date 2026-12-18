@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import Link from "next/link";
 import {
     ChevronLeft,
     ChevronRight,
@@ -51,27 +52,32 @@ function StatusPill({ active }: { active: boolean }) {
 
 function ProjectRow({ project }: { project: Project }) {
     return (
-        <li className="grid grid-cols-1 gap-x-6 gap-y-2 px-4 py-4 transition-colors hover:bg-muted/40 sm:grid-cols-[minmax(0,1fr)_13rem_7.5rem] sm:items-center sm:px-5">
-            <div className="min-w-0">
-                <div className="flex min-w-0 items-center gap-2">
-                    <p className="truncate text-[15px] font-medium">
-                        {project.name}
+        <li>
+            <Link
+                href={`/console/${project.id}/workspace/overview`}
+                className="grid grid-cols-1 gap-x-6 gap-y-2 px-4 py-4 transition-colors hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:outline-none sm:grid-cols-[minmax(0,1fr)_13rem_7.5rem] sm:items-center sm:px-5"
+            >
+                <div className="min-w-0">
+                    <div className="flex min-w-0 items-center gap-2">
+                        <p className="truncate text-[15px] font-medium">
+                            {project.name}
+                        </p>
+                        <StatusPill active={project.is_active} />
+                    </div>
+                    <p className="mt-1 truncate font-mono text-[12px] text-muted-foreground">
+                        /{project.slug}
                     </p>
-                    <StatusPill active={project.is_active} />
                 </div>
-                <p className="mt-1 truncate font-mono text-[12px] text-muted-foreground">
-                    /{project.slug}
+
+                <code className="w-fit max-w-full truncate rounded-md bg-muted px-2 py-1 font-mono text-[12px] text-foreground/80">
+                    {project.api_key_prefix}
+                    <span className="text-muted-foreground">…</span>
+                </code>
+
+                <p className="nums text-[12.5px] text-muted-foreground sm:text-right">
+                    {formatDate(project.created_at)}
                 </p>
-            </div>
-
-            <code className="w-fit max-w-full truncate rounded-md bg-muted px-2 py-1 font-mono text-[12px] text-foreground/80">
-                {project.api_key_prefix}
-                <span className="text-muted-foreground">…</span>
-            </code>
-
-            <p className="nums text-[12.5px] text-muted-foreground sm:text-right">
-                {formatDate(project.created_at)}
-            </p>
+            </Link>
         </li>
     );
 }
