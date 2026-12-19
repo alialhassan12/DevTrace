@@ -44,6 +44,7 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
             projectName={project?.name}
             projectSlug={project?.slug}
             environment={environment}
+            projectLoading={isPending}
         >
             <div className="shell flex-1 pb-16 pt-8 md:pt-10">
                 <div className="frame">

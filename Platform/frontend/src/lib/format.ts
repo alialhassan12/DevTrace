@@ -69,6 +69,21 @@ export function formatMs(value: number | null | undefined) {
     return `${formatMsAmount(value)} ${formatMsUnit(value)}`;
 }
 
+const byteFormat = new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: 1,
+});
+
+/** e.g. "512 B", "1.4 KB", "2.1 MB". */
+export function formatBytes(value: number | null | undefined) {
+    if (value === null || value === undefined) return "—";
+    if (value < 1024) return `${formatCount(value)} B`;
+    if (value < 1024 ** 2) return `${byteFormat.format(value / 1024)} KB`;
+    if (value < 1024 ** 3) {
+        return `${byteFormat.format(value / 1024 ** 2)} MB`;
+    }
+    return `${byteFormat.format(value / 1024 ** 3)} GB`;
+}
+
 /** Dot colour shared by status cells and error rows. */
 export function statusDotClass(
     statusCode: number | null | undefined,

@@ -4,22 +4,32 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\IngestionController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\Workspace\OverviewController;
+use App\Http\Controllers\Workspace\RequestsController;
 use App\Http\Middleware\IngestionGuard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::post("v1/ingest",[IngestionController::class,"ingest"])->middleware(IngestionGuard::class);
+Route::post("v1/ingest", [IngestionController::class, "ingest"])->middleware(IngestionGuard::class);
 
-Route::post("/auth/register",[AuthController::class,"register"]);
-Route::post("/auth/login",[AuthController::class,"login"]);
+Route::post("/auth/register", [AuthController::class, "register"]);
+Route::post("/auth/login", [AuthController::class, "login"]);
 
-Route::middleware("auth:sanctum")->group(function(){
-    Route::get("auth/me",[AuthController::class,"checkAuth"]);
-    Route::post("auth/logout",[AuthController::class,"logout"]);
+Route::middleware("auth:sanctum")->group(function () {
+    Route::get("auth/me", [AuthController::class, "checkAuth"]);
+    Route::post("auth/logout", [AuthController::class, "logout"]);
 
     //projects
-    Route::get("projects",[ProjectController::class,"getProjects"]);
-    Route::post("projects",[ProjectController::class,"createProject"]);
+    Route::get("projects", [ProjectController::class, "getProjects"]);
+    Route::post("projects", [ProjectController::class, "createProject"]);
 
-    Route::get("/workspace/{projectId}/overview",[OverviewController::class,'show']);
+    Route::get("/workspace/{projectId}/overview", [OverviewController::class, "show"])->whereUuid(
+        "projectId",
+    );
+    Route::get("/workspace/{projectId}/requests", [RequestsController::class, "index"])->whereUuid(
+        "projectId",
+    );
+    Route::get("/workspace/{projectId}/requests/{eventId}", [
+        RequestsController::class,
+        "show",
+    ])->whereUuid(["projectId", "eventId"]);
 });

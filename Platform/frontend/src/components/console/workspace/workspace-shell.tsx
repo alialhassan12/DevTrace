@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import {
     Activity,
@@ -28,12 +28,12 @@ import {
     SidebarProvider,
     SidebarRail,
     SidebarTrigger,
+    useSidebar,
 } from "@/components/ui/sidebar";
 import { ThemeToggle } from "@/src/components/theme-toggle";
 import { useAuth, useLogout } from "@/src/hooks/useAuth";
 
 const UPCOMING_ITEMS = [
-    { title: "Requests", icon: Activity },
     { title: "Routes", icon: Route },
     { title: "Errors", icon: TriangleAlert },
 ] as const;
@@ -43,24 +43,40 @@ type WorkspaceShellProps = {
     projectName?: string;
     projectSlug?: string;
     environment?: string | null;
+    projectLoading?: boolean;
     children: ReactNode;
 };
 
 /**
  * The project workspace chrome: a shadcn sidebar that collapses to icons plus
- * a top bar with the breadcrumb and session controls. Only Overview exists so
- * far; the other destinations are rendered disabled with a "Soon" pill.
+ * a top bar with the breadcrumb and session controls. Overview and Requests
+ * are live; the remaining destinations are disabled with a "Soon" pill.
  */
-export function WorkspaceShell({
+export function WorkspaceShell(props: WorkspaceShellProps) {
+    return (
+        <SidebarProvider>
+            <WorkspaceShellFrame {...props} />
+        </SidebarProvider>
+    );
+}
+
+function WorkspaceShellFrame({
     projectId,
     projectName,
     projectSlug,
     environment,
+    projectLoading = false,
     children,
 }: WorkspaceShellProps) {
+    const pathname = usePathname();
     const router = useRouter();
+    const { isMobile, setOpenMobile } = useSidebar();
     const { data: user } = useAuth();
     const { mutate: logout, isPending } = useLogout();
+
+    const closeMobileSidebar = () => {
+        if (isMobile) setOpenMobile(false);
+    };
 
     const signOut = () => {
         logout(undefined, {
@@ -68,15 +84,31 @@ export function WorkspaceShell({
         });
     };
 
-    const overviewHref = `/console/${projectId}/workspace/overview`;
+    const baseHref = `/console/${projectId}/workspace`;
     const hasProject = Boolean(projectName || projectSlug);
+    const monitorItems = [
+        {
+            title: "Overview",
+            href: `${baseHref}/overview`,
+            icon: LayoutDashboard,
+        },
+        {
+            title: "Requests",
+            href: `${baseHref}/requests`,
+            icon: Activity,
+        },
+    ] as const;
+
+    const isActive = (href: string) =>
+        pathname === href || pathname.startsWith(`${href}/`);
 
     return (
-        <SidebarProvider>
+        <>
             <Sidebar collapsible="icon" className="border-sidebar-border">
                 <SidebarHeader className="gap-1.5 border-b border-sidebar-border">
                     <Link
                         href="/console"
+                        onClick={closeMobileSidebar}
                         className="flex items-center gap-2.5 rounded-xl px-1 py-1 transition-colors hover:bg-sidebar-accent group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:py-0"
                     >
                         <span
@@ -95,7 +127,16 @@ export function WorkspaceShell({
                         </span>
                     </Link>
 
-                    {hasProject ? (
+                    {projectLoading ? (
+                        <div
+                            aria-hidden="true"
+                            className="space-y-1.5 rounded-xl border border-sidebar-border px-3 py-3 group-data-[collapsible=icon]:hidden"
+                        >
+                            <div className="h-2 w-10 animate-pulse rounded-full bg-muted" />
+                            <div className="h-3 w-28 animate-pulse rounded-full bg-muted" />
+                            <div className="h-2.5 w-16 animate-pulse rounded-full bg-muted" />
+                        </div>
+                    ) : (
                         <div className="rounded-xl border border-sidebar-border bg-background/70 px-3 py-2.5 group-data-[collapsible=icon]:hidden">
                             <p className="text-[10.5px] font-medium text-muted-foreground">
                                 Project
@@ -103,11 +144,13 @@ export function WorkspaceShell({
                             <p className="mt-1 truncate text-[13px] font-medium">
                                 {projectName ?? "Workspace"}
                             </p>
-                            {projectSlug ? (
-                                <p className="mt-0.5 truncate font-mono text-[11.5px] text-muted-foreground">
-                                    /{projectSlug}
-                                </p>
-                            ) : null}
+                            <p className="mt-0.5 truncate font-mono text-[11.5px] text-muted-foreground">
+                                {projectSlug
+                                    ? `/${projectSlug}`
+                                    : hasProject
+                                      ? "—"
+                                      : `${projectId.slice(0, 8)}…`}
+                            </p>
                             {environment ? (
                                 <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
                                     <span
@@ -117,15 +160,11 @@ export function WorkspaceShell({
                                     {environment}
                                 </span>
                             ) : null}
-                        </div>
-                    ) : (
-                        <div
-                            aria-hidden="true"
-                            className="space-y-1.5 rounded-xl border border-sidebar-border px-3 py-3 group-data-[collapsible=icon]:hidden"
-                        >
-                            <div className="h-2 w-10 animate-pulse rounded-full bg-muted" />
-                            <div className="h-3 w-28 animate-pulse rounded-full bg-muted" />
-                            <div className="h-2.5 w-16 animate-pulse rounded-full bg-muted" />
+                            {!hasProject ? (
+                                <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground">
+                                    Project details unavailable.
+                                </p>
+                            ) : null}
                         </div>
                     )}
                 </SidebarHeader>
@@ -135,21 +174,37 @@ export function WorkspaceShell({
                         <SidebarGroupLabel>Monitor</SidebarGroupLabel>
                         <SidebarGroupContent>
                             <SidebarMenu>
-                                <SidebarMenuItem>
-                                    <SidebarMenuButton
-                                        asChild
-                                        isActive
-                                        tooltip="Overview"
-                                    >
-                                        <Link href={overviewHref}>
-                                            <LayoutDashboard
-                                                strokeWidth={1.75}
-                                                aria-hidden="true"
-                                            />
-                                            <span>Overview</span>
-                                        </Link>
-                                    </SidebarMenuButton>
-                                </SidebarMenuItem>
+                                {monitorItems.map((item) => {
+                                    const active = isActive(item.href);
+
+                                    return (
+                                        <SidebarMenuItem key={item.title}>
+                                            <SidebarMenuButton
+                                                asChild
+                                                isActive={active}
+                                                tooltip={item.title}
+                                            >
+                                                <Link
+                                                    href={item.href}
+                                                    onClick={
+                                                        closeMobileSidebar
+                                                    }
+                                                    aria-current={
+                                                        active
+                                                            ? "page"
+                                                            : undefined
+                                                    }
+                                                >
+                                                    <item.icon
+                                                        strokeWidth={1.75}
+                                                        aria-hidden="true"
+                                                    />
+                                                    <span>{item.title}</span>
+                                                </Link>
+                                            </SidebarMenuButton>
+                                        </SidebarMenuItem>
+                                    );
+                                })}
 
                                 {UPCOMING_ITEMS.map((item) => (
                                     <SidebarMenuItem key={item.title}>
@@ -204,7 +259,10 @@ export function WorkspaceShell({
                     <SidebarMenu>
                         <SidebarMenuItem>
                             <SidebarMenuButton asChild tooltip="All projects">
-                                <Link href="/console">
+                                <Link
+                                    href="/console"
+                                    onClick={closeMobileSidebar}
+                                >
                                     <ArrowLeft
                                         strokeWidth={1.75}
                                         aria-hidden="true"
@@ -275,6 +333,6 @@ export function WorkspaceShell({
 
                 {children}
             </SidebarInset>
-        </SidebarProvider>
+        </>
     );
 }

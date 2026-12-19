@@ -41,10 +41,10 @@ class OverviewController extends Controller
 
         [$seconds, $buckets] = $ranges[$range];
 
-        $to = CarbonImmutable::now("UTC");
-        $from = $to->subSeconds($seconds);
-        $fromSql = $from->format("Y-m-d H:i:s.uP");
-        $toSql = $to->format("Y-m-d H:i:s.uP");
+            $to = CarbonImmutable::now("UTC");
+            $from = $to->subSeconds($seconds);
+            $fromSql = $from->format("Y-m-d H:i:s.uP");
+            $toSql = $to->format("Y-m-d H:i:s.uP");
 
         $ms = static fn($value): ?float => $value === null ? null : round((float) $value, 2);
         $iso = static fn($value): ?string => $value === null
