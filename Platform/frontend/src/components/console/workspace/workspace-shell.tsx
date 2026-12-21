@@ -33,10 +33,7 @@ import {
 import { ThemeToggle } from "@/src/components/theme-toggle";
 import { useAuth, useLogout } from "@/src/hooks/useAuth";
 
-const UPCOMING_ITEMS = [
-    { title: "Routes", icon: Route },
-    { title: "Errors", icon: TriangleAlert },
-] as const;
+const UPCOMING_ITEMS = [{ title: "Errors", icon: TriangleAlert }] as const;
 
 type WorkspaceShellProps = {
     projectId: string;
@@ -49,8 +46,8 @@ type WorkspaceShellProps = {
 
 /**
  * The project workspace chrome: a shadcn sidebar that collapses to icons plus
- * a top bar with the breadcrumb and session controls. Overview and Requests
- * are live; the remaining destinations are disabled with a "Soon" pill.
+ * a top bar with the breadcrumb and session controls. Overview, Requests, and
+ * Routes are live; the remaining destinations are disabled with a "Soon" pill.
  */
 export function WorkspaceShell(props: WorkspaceShellProps) {
     return (
@@ -96,6 +93,11 @@ function WorkspaceShellFrame({
             title: "Requests",
             href: `${baseHref}/requests`,
             icon: Activity,
+        },
+        {
+            title: "Routes",
+            href: `${baseHref}/routes`,
+            icon: Route,
         },
     ] as const;
 

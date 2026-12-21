@@ -5,6 +5,7 @@ use App\Http\Controllers\IngestionController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\Workspace\OverviewController;
 use App\Http\Controllers\Workspace\RequestsController;
+use App\Http\Controllers\Workspace\RoutesController;
 use App\Http\Middleware\IngestionGuard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -32,4 +33,11 @@ Route::middleware("auth:sanctum")->group(function () {
         RequestsController::class,
         "show",
     ])->whereUuid(["projectId", "eventId"]);
+
+    Route::get("/workspace/{projectId}/routes", [RoutesController::class, "getRoutes"])->whereUuid(
+        "projectId",
+    );
+    Route::get("/workspace/{projectId}/routes/summary", [RoutesController::class, "summary"])->whereUuid(
+        "projectId",
+    );
 });
