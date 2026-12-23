@@ -56,19 +56,19 @@ class RequestsController extends Controller
         $requests = MonitoringEvent::where("project_id", $project->id)
             ->where("received_at", ">=", $fromSql)
             ->where("received_at", "<", $toSql)
-            ->when(filled($method), function ($query, $method) {
+            ->when($method, function ($query, $method) {
                 $query->where("method", strtoupper($method));
             })
-            ->when(filled($class), function ($query, $class) {
+            ->when($class, function ($query, $class) {
                 $code = (int) $class[0];
 
                 $query->whereBetween("status_code", [$code * 100, $code * 100 + 99]);
             })
-            ->when(filled($outcome), function ($query, $outcome) {
+            ->when($outcome, function ($query, $outcome) {
                 $query->where("outcome", $outcome);
             })
             ->when(
-                filled($route),
+                $route,
                 fn($query) => $query->whereRaw("coalesce(route, path) = ?", [$route]),
             )
             ->orderByDesc("received_at")

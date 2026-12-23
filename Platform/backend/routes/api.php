@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\IngestionController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\Workspace\ErrorsController;
 use App\Http\Controllers\Workspace\OverviewController;
 use App\Http\Controllers\Workspace\RequestsController;
 use App\Http\Controllers\Workspace\RoutesController;
@@ -23,9 +24,12 @@ Route::middleware("auth:sanctum")->group(function () {
     Route::get("projects", [ProjectController::class, "getProjects"]);
     Route::post("projects", [ProjectController::class, "createProject"]);
 
+    // overview
     Route::get("/workspace/{projectId}/overview", [OverviewController::class, "show"])->whereUuid(
         "projectId",
     );
+
+    //requests
     Route::get("/workspace/{projectId}/requests", [RequestsController::class, "index"])->whereUuid(
         "projectId",
     );
@@ -34,10 +38,21 @@ Route::middleware("auth:sanctum")->group(function () {
         "show",
     ])->whereUuid(["projectId", "eventId"]);
 
+    // routes
     Route::get("/workspace/{projectId}/routes", [RoutesController::class, "getRoutes"])->whereUuid(
         "projectId",
     );
-    Route::get("/workspace/{projectId}/routes/summary", [RoutesController::class, "summary"])->whereUuid(
+    Route::get("/workspace/{projectId}/routes/summary", [
+        RoutesController::class,
+        "summary",
+    ])->whereUuid("projectId");
+
+    // errors
+    Route::get("/workspace/{projectId}/errors", [ErrorsController::class, "getErrors"])->whereUuid(
         "projectId",
     );
+    Route::get("/workspace/{projectId}/errors/{eventId}", [
+        ErrorsController::class,
+        "getError",
+    ])->whereUuid(["projectId", "eventId"]);
 });

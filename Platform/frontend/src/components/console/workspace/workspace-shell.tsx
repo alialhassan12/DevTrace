@@ -33,8 +33,6 @@ import {
 import { ThemeToggle } from "@/src/components/theme-toggle";
 import { useAuth, useLogout } from "@/src/hooks/useAuth";
 
-const UPCOMING_ITEMS = [{ title: "Errors", icon: TriangleAlert }] as const;
-
 type WorkspaceShellProps = {
     projectId: string;
     projectName?: string;
@@ -46,8 +44,8 @@ type WorkspaceShellProps = {
 
 /**
  * The project workspace chrome: a shadcn sidebar that collapses to icons plus
- * a top bar with the breadcrumb and session controls. Overview, Requests, and
- * Routes are live; the remaining destinations are disabled with a "Soon" pill.
+ * a top bar with the breadcrumb and session controls. Overview, Requests,
+ * Routes, and Errors are live; Settings remains disabled with a "Soon" pill.
  */
 export function WorkspaceShell(props: WorkspaceShellProps) {
     return (
@@ -98,6 +96,11 @@ function WorkspaceShellFrame({
             title: "Routes",
             href: `${baseHref}/routes`,
             icon: Route,
+        },
+        {
+            title: "Errors",
+            href: `${baseHref}/errors`,
+            icon: TriangleAlert,
         },
     ] as const;
 
@@ -207,26 +210,6 @@ function WorkspaceShellFrame({
                                         </SidebarMenuItem>
                                     );
                                 })}
-
-                                {UPCOMING_ITEMS.map((item) => (
-                                    <SidebarMenuItem key={item.title}>
-                                        <SidebarMenuButton
-                                            type="button"
-                                            disabled
-                                            tooltip={`${item.title} — coming soon`}
-                                            aria-label={`${item.title} — coming soon`}
-                                        >
-                                            <item.icon
-                                                strokeWidth={1.75}
-                                                aria-hidden="true"
-                                            />
-                                            <span>{item.title}</span>
-                                            <span className="ml-auto rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground group-data-[collapsible=icon]:hidden">
-                                                Soon
-                                            </span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-                                ))}
                             </SidebarMenu>
                         </SidebarGroupContent>
                     </SidebarGroup>
