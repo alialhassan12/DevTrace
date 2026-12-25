@@ -3,6 +3,7 @@ import {
     getRequest,
     getRequests,
 } from "@/src/services/workspaceServices/requestsService";
+import type { Environment } from "@/src/types/environment";
 import type { OverviewRange } from "@/src/types/overview";
 import type { Paginated } from "@/src/types/project";
 import type {
@@ -15,6 +16,7 @@ import type {
 /** Normalised filters in the query key, so undefined and "" never diverge. */
 export type RequestsQuery = {
     page: number;
+    environment: Environment;
     range: OverviewRange;
     method: string | null;
     statusClass: RequestStatusClass | null;
@@ -24,6 +26,7 @@ export type RequestsQuery = {
 
 export type UseRequestsParams = {
     page?: number;
+    environment?: Environment;
     range?: OverviewRange;
     method?: string;
     statusCode?: RequestStatusClass;
@@ -47,6 +50,7 @@ export const useRequests = (
 ) => {
     const query: RequestsQuery = {
         page: params.page ?? 1,
+        environment: params.environment ?? "development",
         range: params.range ?? "24h",
         method: params.method?.trim() || null,
         statusClass: params.statusCode ?? null,
@@ -60,6 +64,7 @@ export const useRequests = (
             getRequests(
                 projectId,
                 query.page,
+                query.environment,
                 query.range,
                 query.method ?? undefined,
                 query.statusClass ?? undefined,

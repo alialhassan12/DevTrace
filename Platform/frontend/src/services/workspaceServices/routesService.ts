@@ -7,6 +7,7 @@ import type { RouteListItem, RouteSort, RoutesSummary } from "@/src/types/route"
 export const getRoutes = async (
     projectId: string,
     page = 1,
+    environment:string,
     range: OverviewRange = "24h",
     method?: string,
     search?: string,
@@ -18,6 +19,7 @@ export const getRoutes = async (
         }>(`/workspace/${projectId}/routes`, {
             params: {
                 page,
+                environment,
                 range,
                 method,
                 search,
@@ -33,6 +35,7 @@ export const getRoutes = async (
 
 export const getSummary = async (
     projectId: string,
+    environment: string,
     range: OverviewRange = "24h",
     method?: string,
     search?: string,
@@ -42,6 +45,7 @@ export const getSummary = async (
             summary: RoutesSummary;
         }>(`/workspace/${projectId}/routes/summary`, {
             params: {
+                environment,
                 range,
                 method,
                 search,

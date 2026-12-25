@@ -14,29 +14,27 @@ import { RecentRequestsCard } from "@/src/components/console/workspace/overview/
 import { SlowestRoutesCard } from "@/src/components/console/workspace/overview/slowest-routes-card";
 import { useOverview } from "@/src/hooks/workspace/useOverview";
 import { formatLastSeen } from "@/src/lib/format";
+import { parseEnvironment } from "@/src/types/environment";
 import type { OverviewRange } from "@/src/types/overview";
 import { cn } from "@/lib/utils";
+import { useSearchParams } from "next/navigation";
 
-const INGEST_URL = `${(
-    process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api"
-).replace(/\/+$/, "")}/v1/ingest`;
+const INGEST_URL = `${(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api").replace(
+    /\/+$/,
+    "",
+)}/v1/ingest`;
 
 export function OverviewScreen({ projectId }: { projectId: string }) {
     const [range, setRange] = useState<OverviewRange>("24h");
-    const {
-        data,
-        isPending,
-        isError,
-        error,
-        refetch,
-        isFetching,
-        isPlaceholderData,
-    } = useOverview(projectId, range);
+    const params = useSearchParams();
+    const environment = parseEnvironment(params.get("environment"));
+    const { data, isPending, isError, error, refetch, isFetching, isPlaceholderData } = useOverview(
+        projectId,
+        environment,
+        range,
+    );
 
     const project = data?.project;
-    const environment =
-        data?.recent_requests.find((item) => item.environment)?.environment ??
-        null;
 
     return (
         <WorkspaceShell
@@ -55,10 +53,7 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
                             <h1 className="text-[clamp(1.7rem,3vw,2.2rem)] font-semibold leading-[1.06] tracking-[-0.03em]">
                                 Overview
                             </h1>
-                            <AuthNotice
-                                tone="error"
-                                title="Couldn't load this project"
-                            >
+                            <AuthNotice tone="error" title="Couldn't load this project">
                                 {error}
                             </AuthNotice>
                             <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -69,10 +64,7 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
                                     className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3.5 text-[13px] font-medium transition-colors hover:bg-muted disabled:opacity-50"
                                 >
                                     <RefreshCw
-                                        className={cn(
-                                            "size-3.5",
-                                            isFetching && "animate-spin",
-                                        )}
+                                        className={cn("size-3.5", isFetching && "animate-spin")}
                                         strokeWidth={2}
                                         aria-hidden="true"
                                     />
@@ -103,13 +95,8 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
                                         ) : null}
                                     </div>
                                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-muted-foreground">
-                                        <span className="font-mono">
-                                            /{data.project.slug}
-                                        </span>
-                                        <span
-                                            aria-hidden="true"
-                                            className="text-border"
-                                        >
+                                        <span className="font-mono">/{data.project.slug}</span>
+                                        <span aria-hidden="true" className="text-border">
                                             |
                                         </span>
                                         <span className="inline-flex items-center gap-1.5">
@@ -117,34 +104,23 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
                                                 aria-hidden="true"
                                                 className={cn(
                                                     "size-1.5 rounded-full",
-                                                    data.project
-                                                        .last_event_at
+                                                    data.project.last_event_at
                                                         ? "bg-primary"
                                                         : "bg-muted-foreground/50",
                                                 )}
                                             />
-                                            {formatLastSeen(
-                                                data.project.last_event_at,
-                                            )}
+                                            {formatLastSeen(data.project.last_event_at)}
                                         </span>
-                                        <span
-                                            aria-hidden="true"
-                                            className="text-border"
-                                        >
+                                        <span aria-hidden="true" className="text-border">
                                             |
                                         </span>
-                                        <span>
-                                            Overview · last {range}
-                                        </span>
+                                        <span>Overview · last {range}</span>
                                     </div>
                                 </div>
 
                                 <div className="flex shrink-0 items-center gap-2">
                                     {data.project.last_event_at !== null ? (
-                                        <RangeTabs
-                                            value={range}
-                                            onChange={setRange}
-                                        />
+                                        <RangeTabs value={range} onChange={setRange} />
                                     ) : null}
                                     <button
                                         type="button"
@@ -153,10 +129,7 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
                                         className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-background px-4 text-[13px] font-medium transition-colors hover:bg-muted disabled:opacity-60"
                                     >
                                         <RefreshCw
-                                            className={cn(
-                                                "size-3.5",
-                                                isFetching && "animate-spin",
-                                            )}
+                                            className={cn("size-3.5", isFetching && "animate-spin")}
                                             strokeWidth={2}
                                             aria-hidden="true"
                                         />
@@ -181,10 +154,7 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
                                         className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border border-border bg-background px-3 text-[12px] font-medium transition-colors hover:bg-muted disabled:opacity-50"
                                     >
                                         <RefreshCw
-                                            className={cn(
-                                                "size-3",
-                                                isFetching && "animate-spin",
-                                            )}
+                                            className={cn("size-3", isFetching && "animate-spin")}
                                             strokeWidth={2}
                                             aria-hidden="true"
                                         />
@@ -194,10 +164,7 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
                             ) : null}
 
                             {data.project.last_event_at === null ? (
-                                <OverviewEmpty
-                                    project={data.project}
-                                    ingestUrl={INGEST_URL}
-                                />
+                                <OverviewEmpty project={data.project} ingestUrl={INGEST_URL} />
                             ) : (
                                 <>
                                     <div
@@ -212,16 +179,13 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
                                     {data.kpis.requests === 0 ? (
                                         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-muted/40 px-5 py-3.5 text-[12.5px] text-muted-foreground">
                                             <p>
-                                                No requests in the last {range}.
-                                                Recent activity below is the
-                                                latest across the whole project.
+                                                No requests in the last {range}. Recent activity
+                                                below is the latest across the whole project.
                                             </p>
                                             {range !== "30d" ? (
                                                 <button
                                                     type="button"
-                                                    onClick={() =>
-                                                        setRange("30d")
-                                                    }
+                                                    onClick={() => setRange("30d")}
                                                     className="inline-flex h-8 shrink-0 items-center rounded-full bg-foreground px-3.5 text-[12px] font-medium text-background transition-colors hover:bg-foreground/90"
                                                 >
                                                     Widen to 30d
@@ -231,15 +195,9 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
                                     ) : null}
 
                                     <div className="mt-5 grid gap-5 lg:grid-cols-12">
-                                        <SlowestRoutesCard
-                                            routes={data.slowest_routes}
-                                        />
-                                        <RecentErrorsCard
-                                            errors={data.recent_errors}
-                                        />
-                                        <RecentRequestsCard
-                                            requests={data.recent_requests}
-                                        />
+                                        <SlowestRoutesCard routes={data.slowest_routes} />
+                                        <RecentErrorsCard errors={data.recent_errors} />
+                                        <RecentRequestsCard requests={data.recent_requests} />
                                     </div>
                                 </>
                             )}

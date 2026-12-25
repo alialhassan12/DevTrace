@@ -14,6 +14,7 @@ import { RequestsSkeleton } from "@/src/components/console/workspace/requests/re
 import { RequestsTable } from "@/src/components/console/workspace/requests/requests-table";
 import { useOverview } from "@/src/hooks/workspace/useOverview";
 import { useRequests } from "@/src/hooks/workspace/useRequests";
+import { parseEnvironment } from "@/src/types/environment";
 import type { OverviewRange } from "@/src/types/overview";
 import type {
     RequestListItem,
@@ -21,6 +22,7 @@ import type {
     RequestStatusClass,
 } from "@/src/types/request";
 import { cn } from "@/lib/utils";
+import { useSearchParams } from "next/navigation";
 
 export function RequestsScreen({ projectId }: { projectId: string }) {
     const [range, setRange] = useState<OverviewRange>("24h");
@@ -33,7 +35,10 @@ export function RequestsScreen({ projectId }: { projectId: string }) {
     const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
     const [detailOpen, setDetailOpen] = useState(false);
 
-    const overviewQuery = useOverview(projectId, "24h");
+    const params = useSearchParams();
+    const environment = parseEnvironment(params.get("environment"));
+
+    const overviewQuery = useOverview(projectId, environment, "24h");
     const {
         data,
         isPending,
@@ -44,6 +49,7 @@ export function RequestsScreen({ projectId }: { projectId: string }) {
         isPlaceholderData,
     } = useRequests(projectId, {
         page,
+        environment,
         range,
         method: method || undefined,
         statusCode: statusClass || undefined,
@@ -52,11 +58,6 @@ export function RequestsScreen({ projectId }: { projectId: string }) {
     });
 
     const project = overviewQuery.data?.project;
-    const environment =
-        overviewQuery.data?.recent_requests.find((item) => item.environment)
-            ?.environment ??
-        data?.data.find((item) => item.environment)?.environment ??
-        null;
 
     const overviewPending = overviewQuery.isPending;
     const refreshing = isFetching || overviewQuery.isFetching;

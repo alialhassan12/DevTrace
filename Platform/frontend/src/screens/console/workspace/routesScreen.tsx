@@ -17,9 +17,11 @@ import {
 import { RoutesTable } from "@/src/components/console/workspace/routes/routes-table";
 import { useOverview } from "@/src/hooks/workspace/useOverview";
 import { useGetRoutes, useGetSummary } from "@/src/hooks/workspace/useRoutes";
+import { parseEnvironment } from "@/src/types/environment";
 import type { OverviewRange } from "@/src/types/overview";
 import type { RouteSort } from "@/src/types/route";
 import { cn } from "@/lib/utils";
+import { useSearchParams } from "next/navigation";
 
 export function RoutesScreen({ projectId }: { projectId: string }) {
     const [range, setRange] = useState<OverviewRange>("24h");
@@ -29,7 +31,10 @@ export function RoutesScreen({ projectId }: { projectId: string }) {
     const [search, setSearch] = useState("");
     const [sort, setSort] = useState<RouteSort>("requests");
 
-    const overviewQuery = useOverview(projectId, "24h");
+    const params = useSearchParams();
+    const environment = parseEnvironment(params.get("environment"));
+
+    const overviewQuery = useOverview(projectId, environment, "24h");
     const {
         data,
         isPending,
@@ -40,6 +45,7 @@ export function RoutesScreen({ projectId }: { projectId: string }) {
         isPlaceholderData,
     } = useGetRoutes(projectId, {
         page,
+        environment,
         range,
         method: method || undefined,
         search: search || undefined,
@@ -54,15 +60,13 @@ export function RoutesScreen({ projectId }: { projectId: string }) {
         isFetching: summaryFetching,
         isPlaceholderData: summaryIsPlaceholder,
     } = useGetSummary(projectId, {
+        environment,
         range,
         method: method || undefined,
         search: search || undefined,
     });
 
     const project = overviewQuery.data?.project;
-    const environment =
-        overviewQuery.data?.recent_requests.find((item) => item.environment)
-            ?.environment ?? null;
 
     const overviewPending = overviewQuery.isPending;
     const refreshing =

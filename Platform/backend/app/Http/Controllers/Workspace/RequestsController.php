@@ -7,6 +7,7 @@ use App\Models\MonitoringEvent;
 use App\Models\Project;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class RequestsController extends Controller
 {
@@ -26,6 +27,7 @@ class RequestsController extends Controller
         }
 
         $validated = $request->validate([
+            "environment"=>["required","string",Rule::in(['production','development'])],
             "range" => ["nullable", "string", "in:1h,24h,7d,30d"],
             "method" => ["nullable", "string", "max:16"],
             "class" => ["nullable", "string", "in:2xx,3xx,4xx,5xx"],
@@ -33,6 +35,7 @@ class RequestsController extends Controller
             "route" => ["nullable", "string"],
         ]);
 
+        $environment=$validated["environment"];
         $range = $validated["range"] ?? "24h";
         $method = $validated["method"] ?? null;
         $class = $validated["class"] ?? null;
@@ -56,6 +59,7 @@ class RequestsController extends Controller
         $requests = MonitoringEvent::where("project_id", $project->id)
             ->where("received_at", ">=", $fromSql)
             ->where("received_at", "<", $toSql)
+            ->where("environment",$environment)
             ->when($method, function ($query, $method) {
                 $query->where("method", strtoupper($method));
             })
