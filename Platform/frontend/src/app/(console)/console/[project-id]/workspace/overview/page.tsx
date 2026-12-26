@@ -6,7 +6,7 @@ import { OverviewScreen } from "@/src/screens/console/workspace/overviewScreen";
 export const instant = false;
 
 export const metadata: Metadata = {
-    title: "Overview — DevTrace",
+    title: "Overview - DevTrace",
     description:
         "Live request volume, error rate, latency, and recent activity for a DevTrace project.",
 };

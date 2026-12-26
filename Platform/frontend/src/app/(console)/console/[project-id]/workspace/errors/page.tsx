@@ -6,7 +6,7 @@ import { ErrorsScreen } from "@/src/screens/console/workspace/errorsScreen";
 export const instant = false;
 
 export const metadata: Metadata = {
-    title: "Errors — DevTrace",
+    title: "Errors - DevTrace",
     description:
         "Inspect unhandled exceptions and 5xx responses across a DevTrace project.",
 };

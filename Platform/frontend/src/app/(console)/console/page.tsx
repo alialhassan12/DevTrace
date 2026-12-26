@@ -6,7 +6,7 @@ import { ProjectsScreen } from "@/src/screens/console/projectsScreen";
 export const instant = false;
 
 export const metadata: Metadata = {
-    title: "Projects — DevTrace",
+    title: "Projects - DevTrace",
     description:
         "Every service you send to DevTrace, with its API key prefix and status.",
 };

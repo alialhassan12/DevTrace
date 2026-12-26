@@ -5,6 +5,7 @@ use App\Http\Controllers\IngestionController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\Workspace\ErrorsController;
 use App\Http\Controllers\Workspace\OverviewController;
+use App\Http\Controllers\Workspace\PerformanceController;
 use App\Http\Controllers\Workspace\RequestsController;
 use App\Http\Controllers\Workspace\RoutesController;
 use App\Http\Middleware\IngestionGuard;
@@ -55,4 +56,25 @@ Route::middleware("auth:sanctum")->group(function () {
         ErrorsController::class,
         "getError",
     ])->whereUuid(["projectId", "eventId"]);
+
+    // performance
+    Route::get("/workspace/{projectId}/performance/summary", [
+        PerformanceController::class,
+        "summary",
+    ])->whereUuid("projectId");
+
+    Route::get("/workspace/{projectId}/performance/trend", [
+        PerformanceController::class,
+        "latencyTrend",
+    ])->whereUuid("projectId");
+
+    Route::get("/workspace/{projectId}/performance/distribution", [
+        PerformanceController::class,
+        "latencyDistribution",
+    ])->whereUuid("projectId");
+
+    Route::get("/workspace/{projectId}/performance/slowest-requests", [
+        PerformanceController::class,
+        "slowestRequests",
+    ])->whereUuid("projectId");
 });

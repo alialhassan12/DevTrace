@@ -7,6 +7,7 @@ import {
     Activity,
     ArrowLeft,
     ChevronRight,
+    Gauge,
     LayoutDashboard,
     LogOut,
     Route,
@@ -49,7 +50,8 @@ type WorkspaceShellProps = {
 /**
  * The project workspace chrome: a shadcn sidebar that collapses to icons plus
  * a top bar with the breadcrumb and session controls. Overview, Requests,
- * Routes, and Errors are live; Settings remains disabled with a "Soon" pill.
+ * Routes, Errors, and Performance are live; Settings remains disabled with a
+ * "Soon" pill.
  */
 export function WorkspaceShell(props: WorkspaceShellProps) {
     return (
@@ -108,6 +110,11 @@ function WorkspaceShellFrame({
             title: "Errors",
             href: `${baseHref}/errors${environmentQuery}`,
             icon: TriangleAlert,
+        },
+        {
+            title: "Performance",
+            href: `${baseHref}/performance${environmentQuery}`,
+            icon: Gauge,
         },
     ] as const;
 

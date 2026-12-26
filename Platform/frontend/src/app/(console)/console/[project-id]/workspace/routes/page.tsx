@@ -6,7 +6,7 @@ import { RoutesScreen } from "@/src/screens/console/workspace/routesScreen";
 export const instant = false;
 
 export const metadata: Metadata = {
-    title: "Routes — DevTrace",
+    title: "Routes - DevTrace",
     description:
         "Inspect request volume, error rate, and latency for every route in a DevTrace project.",
 };

@@ -6,7 +6,7 @@ import { RequestsScreen } from "@/src/screens/console/workspace/requestsScreen";
 export const instant = false;
 
 export const metadata: Metadata = {
-    title: "Requests — DevTrace",
+    title: "Requests - DevTrace",
     description:
         "Inspect and filter the requests captured by a DevTrace project.",
 };
