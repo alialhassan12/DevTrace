@@ -9,6 +9,7 @@ use App\Http\Controllers\Workspace\OverviewController;
 use App\Http\Controllers\Workspace\PerformanceController;
 use App\Http\Controllers\Workspace\RequestsController;
 use App\Http\Controllers\Workspace\RoutesController;
+use App\Http\Controllers\Workspace\SettingsController;
 use App\Http\Middleware\IngestionGuard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -20,8 +21,8 @@ Route::post("/auth/register", [AuthController::class, "register"]);
 Route::post("/auth/login", [AuthController::class, "login"]);
 
 // oAuth
-Route::get("/auth/{provider}/redirect",[OAuthController::class,"redirect"]);
-Route::get("/auth/{provider}/callback",[OAuthController::class,"callback"]);
+Route::get("/auth/{provider}/redirect", [OAuthController::class, "redirect"]);
+Route::get("/auth/{provider}/callback", [OAuthController::class, "callback"]);
 
 Route::middleware("auth:sanctum")->group(function () {
     Route::get("auth/me", [AuthController::class, "checkAuth"]);
@@ -82,5 +83,26 @@ Route::middleware("auth:sanctum")->group(function () {
     Route::get("/workspace/{projectId}/performance/slowest-requests", [
         PerformanceController::class,
         "slowestRequests",
+    ])->whereUuid("projectId");
+
+    // settings
+    Route::get("/workspace/{projectId}/settings", [
+        SettingsController::class,
+        "getProjectGeneral",
+    ])->whereUuid("projectId");
+
+    Route::put("/workspace/{projectId}/settings/update-name", [
+        SettingsController::class,
+        "updateProjectName",
+    ])->whereUuid("projectId");
+
+    Route::put("/workspace/{projectId}/settings/api-key/regenerate", [
+        SettingsController::class,
+        "regenerateApiKey",
+    ])->whereUuid("projectId");
+
+    Route::delete("/workspace/{projectId}/settings/project/delete", [
+        SettingsController::class,
+        "deleteProject",
     ])->whereUuid("projectId");
 });

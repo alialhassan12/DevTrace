@@ -50,8 +50,7 @@ type WorkspaceShellProps = {
 /**
  * The project workspace chrome: a shadcn sidebar that collapses to icons plus
  * a top bar with the breadcrumb and session controls. Overview, Requests,
- * Routes, Errors, and Performance are live; Settings remains disabled with a
- * "Soon" pill.
+ * Routes, Errors, Performance, and Settings are the workspace sections.
  */
 export function WorkspaceShell(props: WorkspaceShellProps) {
     return (
@@ -89,6 +88,7 @@ function WorkspaceShellFrame({
     };
 
     const baseHref = `/console/${projectId}/workspace`;
+    const settingsHref = `${baseHref}/settings${environmentQuery}`;
     const hasProject = Boolean(projectName || projectSlug);
     const monitorItems = [
         {
@@ -218,16 +218,26 @@ function WorkspaceShellFrame({
                             <SidebarMenu>
                                 <SidebarMenuItem>
                                     <SidebarMenuButton
-                                        type="button"
-                                        disabled
-                                        tooltip="Settings — coming soon"
-                                        aria-label="Settings — coming soon"
+                                        asChild
+                                        className="rounded-none"
+                                        isActive={isActive(settingsHref)}
+                                        tooltip="Settings"
                                     >
-                                        <Settings strokeWidth={1.75} aria-hidden="true" />
-                                        <span>Settings</span>
-                                        <span className="ml-auto rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground group-data-[collapsible=icon]:hidden">
-                                            Soon
-                                        </span>
+                                        <Link
+                                            href={settingsHref}
+                                            onClick={closeMobileSidebar}
+                                            aria-current={
+                                                isActive(settingsHref)
+                                                    ? "page"
+                                                    : undefined
+                                            }
+                                        >
+                                            <Settings
+                                                strokeWidth={1.75}
+                                                aria-hidden="true"
+                                            />
+                                            <span>Settings</span>
+                                        </Link>
                                     </SidebarMenuButton>
                                 </SidebarMenuItem>
                             </SidebarMenu>
