@@ -71,3 +71,62 @@ export function SignupEvent() {
     </div>
   );
 }
+
+const oauthSteps = [
+  { label: "provider", detail: "identity confirmed", done: true },
+  { label: "session", detail: "token verified", done: true },
+  { label: "console", detail: "opening workspace", done: false },
+];
+
+/**
+ * The OAuth callback keeps the sign-in handshake visible: three small steps
+ * that connect the provider approval to the console opening.
+ */
+export function OAuthHandshake() {
+  return (
+    <div className="rounded-2xl bg-foreground/[0.08] p-4">
+      <div className="flex items-baseline justify-between gap-3 pb-3 text-[12px] text-foreground/70">
+        <span>oauth-handshake</span>
+        <span className="nums">2 / 3 steps</span>
+      </div>
+
+      <ul className="space-y-3">
+        {oauthSteps.map((step) => (
+          <li key={step.label} className="flex items-center gap-3 text-[13px]">
+            <span
+              aria-hidden="true"
+              className={cn(
+                "grid size-4 shrink-0 place-items-center rounded-full",
+                step.done
+                  ? "bg-foreground text-background"
+                  : "bg-foreground/15",
+              )}
+            >
+              {step.done ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="size-2.5"
+                >
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+              ) : (
+                <span className="size-1 rounded-full bg-foreground/60" />
+              )}
+            </span>
+            <span className="w-16 shrink-0 text-foreground/70">
+              {step.label}
+            </span>
+            <span className="min-w-0 flex-1 truncate text-foreground/90">
+              {step.detail}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

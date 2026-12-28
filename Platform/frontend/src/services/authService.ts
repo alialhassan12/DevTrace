@@ -55,3 +55,12 @@ export const checkAuth = async () => {
         throw apiMessage(error, "Something went wrong");
     }
 };
+
+export const OAuthRedirect = async (provider: string) => {
+    try {
+        const response = await axiosInstance.get(`/auth/${provider}/redirect`);
+        return response?.data?.url;
+    } catch (error) {
+        throw apiMessage(error, "Something went wrong");
+    }
+};

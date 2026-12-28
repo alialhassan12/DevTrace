@@ -12,10 +12,12 @@ export function AuthNotice({
   title,
   children,
   tone = "info",
+  className,
 }: {
   title: string;
   children: ReactNode;
   tone?: AuthNoticeTone;
+  className?: string;
 }) {
   const isError = tone === "error";
 
@@ -28,6 +30,7 @@ export function AuthNotice({
         isError
           ? "border border-destructive/25 bg-destructive/[0.07]"
           : "bg-muted",
+        className,
       )}
     >
       <div className={cn(isError && "flex gap-3")}>

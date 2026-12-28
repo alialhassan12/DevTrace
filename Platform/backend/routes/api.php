@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\IngestionController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\Workspace\ErrorsController;
@@ -14,8 +15,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::post("v1/ingest", [IngestionController::class, "ingest"])->middleware(IngestionGuard::class);
 
+// auth
 Route::post("/auth/register", [AuthController::class, "register"]);
 Route::post("/auth/login", [AuthController::class, "login"]);
+
+// oAuth
+Route::get("/auth/{provider}/redirect",[OAuthController::class,"redirect"]);
+Route::get("/auth/{provider}/callback",[OAuthController::class,"callback"]);
 
 Route::middleware("auth:sanctum")->group(function () {
     Route::get("auth/me", [AuthController::class, "checkAuth"]);

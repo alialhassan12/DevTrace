@@ -11,6 +11,7 @@ import { AuthShell } from "@/src/components/auth/auth-shell";
 import { SignupEvent } from "@/src/components/auth/auth-panels";
 import { AuthSubmit } from "@/src/components/auth/auth-submit";
 import { FormField } from "@/src/components/auth/form-field";
+import { SocialAuthButtons } from "@/src/components/auth/social-auth-buttons";
 import {
     passwordChecks,
     registerSchema,
@@ -82,11 +83,13 @@ export function RegisterScreen() {
                 visual: <SignupEvent />,
             }}
         >
+            <SocialAuthButtons />
+
             <form
                 noValidate
                 onSubmit={handleSubmit(onSubmit)}
                 onChange={() => setFormError(null)}
-                className="space-y-5"
+                className="mt-5 space-y-5"
             >
                 <FormField
                     label="Name"

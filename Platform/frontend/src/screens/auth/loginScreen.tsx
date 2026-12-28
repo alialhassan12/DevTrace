@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AuthNotice } from "@/src/components/auth/auth-notice";
@@ -9,6 +9,8 @@ import { AuthShell } from "@/src/components/auth/auth-shell";
 import { LoginFeed } from "@/src/components/auth/auth-panels";
 import { AuthSubmit } from "@/src/components/auth/auth-submit";
 import { FormField } from "@/src/components/auth/form-field";
+import { OAuthErrorNotice } from "@/src/components/auth/oauth-error-notice";
+import { SocialAuthButtons } from "@/src/components/auth/social-auth-buttons";
 import { loginSchema, type LoginFormData } from "@/src/schemas/auth/loginSchema";
 import { useLogin } from "@/src/hooks/useAuth";
 import { useRouter } from "next/navigation";
@@ -70,11 +72,17 @@ export function LoginScreen() {
                 visual: <LoginFeed />,
             }}
         >
+            <Suspense fallback={null}>
+                <OAuthErrorNotice />
+            </Suspense>
+
+            <SocialAuthButtons />
+
             <form
                 noValidate
                 onSubmit={handleSubmit(onSubmit)}
                 onChange={() => setFormError(null)}
-                className="space-y-5"
+                className="mt-5 space-y-5"
             >
                 <FormField
                     label="Email"

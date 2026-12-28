@@ -64,7 +64,7 @@ class OAuthController extends Controller
             if (!$email || !$emailVerified) {
                 return redirect(
                     rtrim(config("app.frontend_url"), "/") .
-                        "/login?oauth_error=email_not_verified",
+                        "/auth/login?oauth_error=email_not_verified",
                 );
             }
 
