@@ -1,6 +1,5 @@
 import { apiMessage } from "@/src/lib/api-error";
 import axiosInstance from "@/src/lib/axios";
-import type { Environment } from "@/src/types/environment";
 import type { OverviewRange } from "@/src/types/overview";
 import {
     DISTRIBUTION_BUCKETS,
@@ -68,14 +67,14 @@ const toNullableString = (value: unknown) =>
 
 export const getPerformanceSummary = async (
     projectId: string,
-    environment: Environment,
+    environmentId: string,
     range: OverviewRange = "24h",
 ): Promise<PerformanceSummary> => {
     try {
         const response = await axiosInstance.get<{
             performance_summary?: RawSummary | null;
         }>(`/workspace/${projectId}/performance/summary`, {
-            params: { environment, range },
+            params: { environment_id: environmentId, range },
         });
         const summary = response.data?.performance_summary ?? {};
 
@@ -93,14 +92,14 @@ export const getPerformanceSummary = async (
 
 export const getPerformanceTrend = async (
     projectId: string,
-    environment: Environment,
+    environmentId: string,
     range: OverviewRange = "24h",
 ): Promise<LatencyTrendPoint[]> => {
     try {
         const response = await axiosInstance.get<{
             performance_trend?: RawTrendPoint[] | null;
         }>(`/workspace/${projectId}/performance/trend`, {
-            params: { environment, range },
+            params: { environment_id: environmentId, range },
         });
         const rows = Array.isArray(response.data?.performance_trend)
             ? response.data.performance_trend
@@ -127,14 +126,14 @@ export const getPerformanceTrend = async (
 
 export const getPerformanceDistribution = async (
     projectId: string,
-    environment: Environment,
+    environmentId: string,
     range: OverviewRange = "24h",
 ): Promise<LatencyDistributionBucket[]> => {
     try {
         const response = await axiosInstance.get<{
             performance_distribution?: RawDistributionBucket[] | null;
         }>(`/workspace/${projectId}/performance/distribution`, {
-            params: { environment, range },
+            params: { environment_id: environmentId, range },
         });
         const rows = Array.isArray(response.data?.performance_distribution)
             ? response.data.performance_distribution
@@ -172,14 +171,14 @@ export const getPerformanceDistribution = async (
 
 export const getSlowestRequests = async (
     projectId: string,
-    environment: Environment,
+    environmentId: string,
     range: OverviewRange = "24h",
 ): Promise<SlowestRequest[]> => {
     try {
         const response = await axiosInstance.get<{
             slowest_requests?: RawSlowestRequest[] | null;
         }>(`/workspace/${projectId}/performance/slowest-requests`, {
-            params: { environment, range },
+            params: { environment_id: environmentId, range },
         });
         const rows = Array.isArray(response.data?.slowest_requests)
             ? response.data.slowest_requests

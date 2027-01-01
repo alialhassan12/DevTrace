@@ -13,6 +13,7 @@ import { AuthNotice } from "@/src/components/auth/auth-notice";
 import { ConsoleHeader } from "@/src/components/console/console-header";
 import { CreateProjectModal } from "@/src/components/console/create-project-modal";
 import { useGetProjects } from "@/src/hooks/useProjects";
+import { getDefaultEnvironment } from "@/src/types/environment";
 import type { Project } from "@/src/types/project";
 import { cn } from "@/lib/utils";
 
@@ -51,10 +52,17 @@ function StatusPill({ active }: { active: boolean }) {
 }
 
 function ProjectRow({ project }: { project: Project }) {
+    const defaultEnvironment = getDefaultEnvironment(project.environments);
+    const href = `/console/${project.id}/workspace/overview${
+        defaultEnvironment
+            ? `?environment_id=${encodeURIComponent(defaultEnvironment.id)}`
+            : ""
+    }`;
+
     return (
         <li>
             <Link
-                href={`/console/${project.id}/workspace/overview`}
+                href={href}
                 className="grid grid-cols-1 gap-x-6 gap-y-2 px-4 py-4 transition-colors hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:outline-none sm:grid-cols-[minmax(0,1fr)_13rem_7.5rem] sm:items-center sm:px-5"
             >
                 <div className="min-w-0">

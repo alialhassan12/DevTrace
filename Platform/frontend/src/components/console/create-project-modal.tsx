@@ -13,6 +13,7 @@ import {
     type createProjectFormData,
 } from "@/src/schemas/projects/createProjectSchema";
 import { useCreateProject } from "@/src/hooks/useProjects";
+import { getDefaultEnvironment } from "@/src/types/environment";
 import type { CreatedProject } from "@/src/types/project";
 
 /**
@@ -108,8 +109,13 @@ export function CreateProjectModal({ onClose }: { onClose: () => void }) {
 
     const continueToOverview = () => {
         if (!created) return;
+        const defaultEnvironment = getDefaultEnvironment(created.environments);
+        const query = defaultEnvironment
+            ? `?environment_id=${encodeURIComponent(defaultEnvironment.id)}`
+            : "";
+
         onClose();
-        router.push(`/console/${created.id}/workspace/overview`);
+        router.push(`/console/${created.id}/workspace/overview${query}`);
     };
 
     const onSubmit = async (data: createProjectFormData) => {

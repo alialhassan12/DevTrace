@@ -5,7 +5,6 @@ import {
     getPerformanceTrend,
     getSlowestRequests,
 } from "@/src/services/workspaceServices/performanceService";
-import type { Environment } from "@/src/types/environment";
 import type { OverviewRange } from "@/src/types/overview";
 import type {
     LatencyDistributionBucket,
@@ -15,12 +14,12 @@ import type {
 } from "@/src/types/performance";
 
 export type PerformanceQuery = {
-    environment: Environment;
+    environmentId: string | null;
     range: OverviewRange;
 };
 
 export type UsePerformanceParams = {
-    environment?: Environment;
+    environmentId?: string | null;
     range?: OverviewRange;
 };
 
@@ -44,7 +43,7 @@ export const performanceKeys = {
 
 function normaliseQuery(params: UsePerformanceParams = {}): PerformanceQuery {
     return {
-        environment: params.environment ?? "development",
+        environmentId: params.environmentId ?? null,
         range: params.range ?? "24h",
     };
 }
@@ -58,8 +57,12 @@ export const usePerformanceSummary = (
     return useQuery<PerformanceSummary, string>({
         queryKey: performanceKeys.summary(projectId, query),
         queryFn: () =>
-            getPerformanceSummary(projectId, query.environment, query.range),
-        enabled: Boolean(projectId),
+            getPerformanceSummary(
+                projectId,
+                query.environmentId ?? "",
+                query.range,
+            ),
+        enabled: Boolean(projectId && query.environmentId),
         // Keep the previous range on screen while the next one loads.
         placeholderData: keepPreviousData,
     });
@@ -74,8 +77,12 @@ export const usePerformanceTrend = (
     return useQuery<LatencyTrendPoint[], string>({
         queryKey: performanceKeys.trend(projectId, query),
         queryFn: () =>
-            getPerformanceTrend(projectId, query.environment, query.range),
-        enabled: Boolean(projectId),
+            getPerformanceTrend(
+                projectId,
+                query.environmentId ?? "",
+                query.range,
+            ),
+        enabled: Boolean(projectId && query.environmentId),
         placeholderData: keepPreviousData,
     });
 };
@@ -91,10 +98,10 @@ export const usePerformanceDistribution = (
         queryFn: () =>
             getPerformanceDistribution(
                 projectId,
-                query.environment,
+                query.environmentId ?? "",
                 query.range,
             ),
-        enabled: Boolean(projectId),
+        enabled: Boolean(projectId && query.environmentId),
         placeholderData: keepPreviousData,
     });
 };
@@ -108,8 +115,12 @@ export const useSlowestRequests = (
     return useQuery<SlowestRequest[], string>({
         queryKey: performanceKeys.slowestRequests(projectId, query),
         queryFn: () =>
-            getSlowestRequests(projectId, query.environment, query.range),
-        enabled: Boolean(projectId),
+            getSlowestRequests(
+                projectId,
+                query.environmentId ?? "",
+                query.range,
+            ),
+        enabled: Boolean(projectId && query.environmentId),
         placeholderData: keepPreviousData,
     });
 };

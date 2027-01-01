@@ -10,7 +10,10 @@ import {
     SelectTrigger,
 } from "@/components/ui/select";
 import { useGetProjects } from "@/src/hooks/useProjects";
-import { parseEnvironment } from "@/src/types/environment";
+import {
+    getDefaultEnvironment,
+    type Environment,
+} from "@/src/types/environment";
 import { cn } from "@/lib/utils";
 
 type ProjectOption = {
@@ -18,6 +21,7 @@ type ProjectOption = {
     name: string;
     slug: string | null;
     is_active?: boolean;
+    environments: Environment[];
 };
 
 export default function ProjectSelector({
@@ -50,6 +54,7 @@ export default function ProjectSelector({
         name: project.name,
         slug: project.slug,
         is_active: project.is_active,
+        environments: project.environments ?? [],
     }));
 
     if (!items.some((item) => item.id === projectId) && hasCurrentFallback) {
@@ -58,6 +63,7 @@ export default function ProjectSelector({
             name: fallbackName,
             slug: fallbackSlug,
             is_active: true,
+            environments: [],
         });
     }
 
@@ -71,15 +77,25 @@ export default function ProjectSelector({
         const section =
             pathname.match(/^\/console\/[^/]+\/workspace(\/.*)?$/)?.[1] ??
             "/overview";
-        const params = new URLSearchParams(searchParams.toString());
-        params.set(
-            "environment",
-            parseEnvironment(params.get("environment")),
+        const nextProject = items.find(
+            (item) => item.id === nextProjectId,
         );
+        const nextDefaultEnvironment = getDefaultEnvironment(
+            nextProject?.environments,
+        );
+        const params = new URLSearchParams(searchParams.toString());
+        params.delete("environment");
+        params.delete("environment_id");
+
+        if (nextDefaultEnvironment) {
+            params.set("environment_id", nextDefaultEnvironment.id);
+        }
+
+        const query = params.toString();
         const hash = window.location.hash;
 
         router.push(
-            `/console/${encodeURIComponent(nextProjectId)}/workspace${section}?${params.toString()}${hash}`,
+            `/console/${encodeURIComponent(nextProjectId)}/workspace${section}${query ? `?${query}` : ""}${hash}`,
             { scroll: false },
         );
         onNavigate?.();

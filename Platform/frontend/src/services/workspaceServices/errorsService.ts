@@ -7,7 +7,7 @@ import type { Paginated } from "@/src/types/project";
 export const getErrors = async (
     projectId: string,
     page = 1,
-    environment:string,
+    environmentId: string,
     range: OverviewRange = "24h",
     method?: string,
     search?: string,
@@ -18,7 +18,7 @@ export const getErrors = async (
         }>(`/workspace/${projectId}/errors`, {
             params: {
                 page,
-                environment,
+                environment_id: environmentId,
                 range,
                 method,
                 search,

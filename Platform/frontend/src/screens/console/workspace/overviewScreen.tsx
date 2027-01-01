@@ -12,12 +12,11 @@ import { RangeTabs } from "@/src/components/console/workspace/overview/range-tab
 import { RecentErrorsCard } from "@/src/components/console/workspace/overview/recent-errors-card";
 import { RecentRequestsCard } from "@/src/components/console/workspace/overview/recent-requests-card";
 import { SlowestRoutesCard } from "@/src/components/console/workspace/overview/slowest-routes-card";
+import { useActiveEnvironment } from "@/src/hooks/useEnvironment";
 import { useOverview } from "@/src/hooks/workspace/useOverview";
 import { formatLastSeen } from "@/src/lib/format";
-import { parseEnvironment } from "@/src/types/environment";
 import type { OverviewRange } from "@/src/types/overview";
 import { cn } from "@/lib/utils";
-import { useSearchParams } from "next/navigation";
 
 const INGEST_URL = `${(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api").replace(
     /\/+$/,
@@ -26,11 +25,10 @@ const INGEST_URL = `${(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000
 
 export function OverviewScreen({ projectId }: { projectId: string }) {
     const [range, setRange] = useState<OverviewRange>("24h");
-    const params = useSearchParams();
-    const environment = parseEnvironment(params.get("environment"));
+    const { environment, environmentId } = useActiveEnvironment(projectId);
     const { data, isPending, isError, error, refetch, isFetching, isPlaceholderData } = useOverview(
         projectId,
-        environment,
+        environmentId,
         range,
     );
 
@@ -41,7 +39,6 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
             projectId={projectId}
             projectName={project?.name}
             projectSlug={project?.slug}
-            environment={environment}
             projectLoading={isPending}
         >
             <div className="shell flex-1 pb-16 pt-8 md:pt-10">
@@ -90,7 +87,7 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
                                         </h1>
                                         {environment ? (
                                             <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-1 text-[11.5px] font-medium text-muted-foreground">
-                                                {environment}
+                                                {environment.slug}
                                             </span>
                                         ) : null}
                                     </div>

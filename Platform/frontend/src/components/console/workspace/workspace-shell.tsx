@@ -33,16 +33,14 @@ import {
 } from "@/components/ui/sidebar";
 import { ThemeToggle } from "@/src/components/theme-toggle";
 import { useAuth, useLogout } from "@/src/hooks/useAuth";
+import { useActiveEnvironment } from "@/src/hooks/useEnvironment";
 import EnvironmentSelector from "./EnvironmentSelector";
 import ProjectSelector from "./ProjectSelector";
-import { useSearchParams } from "next/navigation";
-import { parseEnvironment } from "@/src/types/environment";
 
 type WorkspaceShellProps = {
     projectId: string;
     projectName?: string;
     projectSlug?: string;
-    environment?: string | null;
     projectLoading?: boolean;
     children: ReactNode;
 };
@@ -72,10 +70,10 @@ function WorkspaceShellFrame({
     const { isMobile, setOpenMobile } = useSidebar();
     const { data: user } = useAuth();
     const { mutate: logout, isPending } = useLogout();
-
-    const params = useSearchParams();
-    const environment = parseEnvironment(params.get("environment"));
-    const environmentQuery = `?environment=${environment}`;
+    const { environment, environmentId } = useActiveEnvironment(projectId);
+    const environmentQuery = environmentId
+        ? `?environment_id=${encodeURIComponent(environmentId)}`
+        : "";
 
     const closeMobileSidebar = () => {
         if (isMobile) setOpenMobile(false);
@@ -167,7 +165,11 @@ function WorkspaceShellFrame({
                                     onNavigate={closeMobileSidebar}
                                 />
                             </div>
-                            <EnvironmentSelector environment={environment} />
+                            <EnvironmentSelector
+                                projectId={projectId}
+                                environment={environment}
+                                environmentId={environmentId}
+                            />
                             {!hasProject ? (
                                 <p className="px-2.5 pt-1 text-[11px] leading-snug text-muted-foreground group-data-[collapsible=icon]:hidden">
                                     Project details unavailable.

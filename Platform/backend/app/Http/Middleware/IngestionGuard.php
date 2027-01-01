@@ -26,7 +26,7 @@ class IngestionGuard
             return $this->reject();
         }
 
-        $project = Project::where("api_key_prefix", $prefix)->first();
+        $project = Project::with("environments")->where("api_key_prefix", $prefix)->first();
 
         if (
             ! $project

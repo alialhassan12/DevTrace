@@ -3,7 +3,6 @@ import {
     getRoutes,
     getSummary,
 } from "@/src/services/workspaceServices/routesService";
-import type { Environment } from "@/src/types/environment";
 import type { OverviewRange } from "@/src/types/overview";
 import type { Paginated } from "@/src/types/project";
 import type { RouteListItem, RouteSort, RoutesSummary } from "@/src/types/route";
@@ -11,7 +10,7 @@ import type { RouteListItem, RouteSort, RoutesSummary } from "@/src/types/route"
 /** Normalised list filters in the query key, so undefined and "" never diverge. */
 export type RoutesQuery = {
     page: number;
-    environment: Environment;
+    environmentId: string | null;
     range: OverviewRange;
     method: string | null;
     search: string | null;
@@ -19,7 +18,7 @@ export type RoutesQuery = {
 };
 
 export type RoutesSummaryQuery = {
-    environment: Environment;
+    environmentId: string | null;
     range: OverviewRange;
     method: string | null;
     search: string | null;
@@ -27,7 +26,7 @@ export type RoutesSummaryQuery = {
 
 export type UseGetRoutesParams = {
     page?: number;
-    environment?: Environment;
+    environmentId?: string | null;
     range?: OverviewRange;
     method?: string;
     search?: string;
@@ -35,7 +34,7 @@ export type UseGetRoutesParams = {
 };
 
 export type UseGetSummaryParams = {
-    environment?: Environment;
+    environmentId?: string | null;
     range?: OverviewRange;
     method?: string;
     search?: string;
@@ -56,7 +55,7 @@ export const useGetRoutes = (
 ) => {
     const query: RoutesQuery = {
         page: params.page ?? 1,
-        environment: params.environment ?? "development",
+        environmentId: params.environmentId ?? null,
         range: params.range ?? "24h",
         method: params.method?.trim() || null,
         search: params.search?.trim() || null,
@@ -69,13 +68,13 @@ export const useGetRoutes = (
             getRoutes(
                 projectId,
                 query.page,
-                query.environment,
+                query.environmentId ?? "",
                 query.range,
                 query.method ?? undefined,
                 query.search ?? undefined,
                 query.sort,
             ),
-        enabled: Boolean(projectId),
+        enabled: Boolean(projectId && query.environmentId),
         // Keep the current page on screen while the next one loads.
         placeholderData: keepPreviousData,
     });
@@ -86,7 +85,7 @@ export const useGetSummary = (
     params: UseGetSummaryParams = {},
 ) => {
     const query: RoutesSummaryQuery = {
-        environment: params.environment ?? "development",
+        environmentId: params.environmentId ?? null,
         range: params.range ?? "24h",
         method: params.method?.trim() || null,
         search: params.search?.trim() || null,
@@ -97,12 +96,12 @@ export const useGetSummary = (
         queryFn: () =>
             getSummary(
                 projectId,
-                query.environment,
+                query.environmentId ?? "",
                 query.range,
                 query.method ?? undefined,
                 query.search ?? undefined,
             ),
-        enabled: Boolean(projectId),
+        enabled: Boolean(projectId && query.environmentId),
         // Page and sort changes never invalidate the summary key.
         placeholderData: keepPreviousData,
     });

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { RefreshCw } from "lucide-react";
 import { AuthNotice } from "@/src/components/auth/auth-notice";
 import { WorkspaceShell } from "@/src/components/console/workspace/workspace-shell";
@@ -16,25 +15,55 @@ import { PerformancePanelError } from "@/src/components/console/workspace/perfor
 import { SlowestRequestsCard } from "@/src/components/console/workspace/performance/slowest-requests-card";
 import { RangeTabs } from "@/src/components/console/workspace/overview/range-tabs";
 import { RequestDetailSheet } from "@/src/components/console/workspace/requests/request-detail-sheet";
+import { useActiveEnvironment } from "@/src/hooks/useEnvironment";
 import { useOverview } from "@/src/hooks/workspace/useOverview";
 import { usePerformance } from "@/src/hooks/workspace/usePerformance";
-import { parseEnvironment } from "@/src/types/environment";
+import type { Environment } from "@/src/types/environment";
 import type { OverviewRange } from "@/src/types/overview";
 import type { SlowestRequest } from "@/src/types/performance";
 import { cn } from "@/lib/utils";
 
 export function PerformanceScreen({ projectId }: { projectId: string }) {
+    const { environment, environmentId } = useActiveEnvironment(projectId);
+    const overviewQuery = useOverview(projectId, environmentId, "24h");
+    const project = overviewQuery.data?.project;
+
+    return (
+        <WorkspaceShell
+            projectId={projectId}
+            projectName={project?.name}
+            projectSlug={project?.slug}
+            projectLoading={overviewQuery.isPending}
+        >
+            <PerformanceContent
+                key={environmentId ?? "resolving-environment"}
+                projectId={projectId}
+                environment={environment}
+                environmentId={environmentId}
+                overviewQuery={overviewQuery}
+            />
+        </WorkspaceShell>
+    );
+}
+
+function PerformanceContent({
+    projectId,
+    environment,
+    environmentId,
+    overviewQuery,
+}: {
+    projectId: string;
+    environment: Environment | null;
+    environmentId: string | null;
+    overviewQuery: ReturnType<typeof useOverview>;
+}) {
     const [range, setRange] = useState<OverviewRange>("24h");
     const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
     const [detailOpen, setDetailOpen] = useState(false);
 
-    const params = useSearchParams();
-    const environment = parseEnvironment(params.get("environment"));
-
-    const overviewQuery = useOverview(projectId, environment, "24h");
     const { summary, trend, distribution, slowestRequests } = usePerformance(
         projectId,
-        { environment, range },
+        { environmentId, range },
     );
 
     const project = overviewQuery.data?.project;
@@ -66,13 +95,7 @@ export function PerformanceScreen({ projectId }: { projectId: string }) {
     };
 
     return (
-        <WorkspaceShell
-            projectId={projectId}
-            projectName={project?.name}
-            projectSlug={project?.slug}
-            environment={environment}
-            projectLoading={overviewPending}
-        >
+        <>
             <div className="shell flex-1 pb-16 pt-8 md:pt-10">
                 <div className="frame">
                     <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
@@ -83,7 +106,7 @@ export function PerformanceScreen({ projectId }: { projectId: string }) {
                                 </h1>
                                 {environment ? (
                                     <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-1 text-[11.5px] font-medium text-muted-foreground">
-                                        {environment}
+                                        {environment.slug}
                                     </span>
                                 ) : null}
                             </div>
@@ -282,6 +305,6 @@ export function PerformanceScreen({ projectId }: { projectId: string }) {
                 open={detailOpen}
                 onClose={() => setDetailOpen(false)}
             />
-        </WorkspaceShell>
+        </>
     );
 }

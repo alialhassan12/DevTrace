@@ -12,9 +12,10 @@ import { RequestsFilters } from "@/src/components/console/workspace/requests/req
 import { RequestsPagination } from "@/src/components/console/workspace/requests/requests-pagination";
 import { RequestsSkeleton } from "@/src/components/console/workspace/requests/requests-skeleton";
 import { RequestsTable } from "@/src/components/console/workspace/requests/requests-table";
+import { useActiveEnvironment } from "@/src/hooks/useEnvironment";
 import { useOverview } from "@/src/hooks/workspace/useOverview";
 import { useRequests } from "@/src/hooks/workspace/useRequests";
-import { parseEnvironment } from "@/src/types/environment";
+import type { Environment } from "@/src/types/environment";
 import type { OverviewRange } from "@/src/types/overview";
 import type {
     RequestListItem,
@@ -22,9 +23,41 @@ import type {
     RequestStatusClass,
 } from "@/src/types/request";
 import { cn } from "@/lib/utils";
-import { useSearchParams } from "next/navigation";
 
 export function RequestsScreen({ projectId }: { projectId: string }) {
+    const { environment, environmentId } = useActiveEnvironment(projectId);
+    const overviewQuery = useOverview(projectId, environmentId, "24h");
+    const project = overviewQuery.data?.project;
+
+    return (
+        <WorkspaceShell
+            projectId={projectId}
+            projectName={project?.name}
+            projectSlug={project?.slug}
+            projectLoading={overviewQuery.isPending}
+        >
+            <RequestsContent
+                key={environmentId ?? "resolving-environment"}
+                projectId={projectId}
+                environment={environment}
+                environmentId={environmentId}
+                overviewQuery={overviewQuery}
+            />
+        </WorkspaceShell>
+    );
+}
+
+function RequestsContent({
+    projectId,
+    environment,
+    environmentId,
+    overviewQuery,
+}: {
+    projectId: string;
+    environment: Environment | null;
+    environmentId: string | null;
+    overviewQuery: ReturnType<typeof useOverview>;
+}) {
     const [range, setRange] = useState<OverviewRange>("24h");
     const [page, setPage] = useState(1);
     const [method, setMethod] = useState("");
@@ -35,10 +68,6 @@ export function RequestsScreen({ projectId }: { projectId: string }) {
     const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
     const [detailOpen, setDetailOpen] = useState(false);
 
-    const params = useSearchParams();
-    const environment = parseEnvironment(params.get("environment"));
-
-    const overviewQuery = useOverview(projectId, environment, "24h");
     const {
         data,
         isPending,
@@ -49,7 +78,7 @@ export function RequestsScreen({ projectId }: { projectId: string }) {
         isPlaceholderData,
     } = useRequests(projectId, {
         page,
-        environment,
+        environmentId,
         range,
         method: method || undefined,
         statusCode: statusClass || undefined,
@@ -112,13 +141,7 @@ export function RequestsScreen({ projectId }: { projectId: string }) {
     };
 
     return (
-        <WorkspaceShell
-            projectId={projectId}
-            projectName={project?.name}
-            projectSlug={project?.slug}
-            environment={environment}
-            projectLoading={overviewPending}
-        >
+        <>
             <div className="shell flex-1 pb-16 pt-8 md:pt-10">
                 <div className="frame">
                     <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
@@ -129,7 +152,7 @@ export function RequestsScreen({ projectId }: { projectId: string }) {
                                 </h1>
                                 {environment ? (
                                     <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-1 text-[11.5px] font-medium text-muted-foreground">
-                                        {environment}
+                                        {environment.slug}
                                     </span>
                                 ) : null}
                             </div>
@@ -327,6 +350,6 @@ export function RequestsScreen({ projectId }: { projectId: string }) {
                 open={detailOpen}
                 onClose={() => setDetailOpen(false)}
             />
-        </WorkspaceShell>
+        </>
     );
 }

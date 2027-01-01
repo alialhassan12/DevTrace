@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Jobs\ProcessIngestionBatch;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class IngestionController extends Controller
 {
@@ -38,9 +39,51 @@ class IngestionController extends Controller
             'events.*.error.stack' => ['nullable', 'string', 'max:4000'],
         ]);
 
+        // Normalize the environment names once so lookup and storage agree.
+        $events = collect($validated['events'])
+            ->map(function (array $event) {
+                $slug = $event['service']['environment'] ?? null;
+                $slug = is_string($slug) ? strtolower(trim($slug)) : null;
+
+                if ($slug === '') {
+                    $slug = null;
+                }
+
+                $event['service']['environment'] = $slug;
+
+                return $event;
+            });
+
+        // Check that every environment exists for the project, then attach its id.
+        $environments = $project->environments->keyBy('slug');
+
+        $environmentSlugs = $events
+            ->pluck('service.environment')
+            ->filter(fn($slug) => $slug !== null)
+            ->unique()
+            ->values();
+
+        $unknownSlugs = $environmentSlugs->diff($environments->keys());
+
+        if ($unknownSlugs->isNotEmpty()) {
+            throw ValidationException::withMessages([
+                'events' => "Unknown environment(s) for this project: {$unknownSlugs->implode(', ')}.",
+            ]);
+        }
+
+        $events = $events
+            ->map(function (array $event) use ($environments) {
+                $slug = $event['service']['environment'] ?? null;
+
+                $event['environment_id'] = $slug ? $environments->get($slug)?->id : null;
+
+                return $event;
+            })
+            ->all();
+
         ProcessIngestionBatch::dispatch(
             projectId: $project->id,
-            events: $validated['events'],
+            events: $events,
             receivedAt: now()->toIso8601String(),
         );
 

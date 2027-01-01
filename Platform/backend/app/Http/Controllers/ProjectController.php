@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Environment;
 use App\Models\Project;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -45,13 +46,28 @@ class ProjectController extends Controller
 
         $apiKeyHash = hash("sha256", $apiKey);
 
-        $project = Project::create([
-            "user_id" => $user->id,
-            "name" => $validated["name"],
-            "slug" => $slug,
-            "api_key_prefix" => $apiKeyPrefix,
-            "api_key_hash" => $apiKeyHash,
-        ]);
+        $project = DB::transaction(function () use ($user, $validated, $slug, $apiKeyHash,$apiKeyPrefix) {
+            $project = new Project();
+            $project->user_id = $user->id;
+            $project->name = $validated["name"];
+            $project->slug = $slug;
+            $project->api_key_hash = $apiKeyHash;
+            $project->api_key_prefix = $apiKeyPrefix;
+            $project->is_active = true;
+            $project->save();
+
+            // Create a default environment for the project
+            $environment = new Environment();
+            $environment->project_id = $project->id;
+            $environment->name = "development";
+            $environment->slug = "development";
+            $environment->is_default = true;
+            $environment->save();
+
+            return $project;
+        });
+
+        $project->load("environments");
 
         return response()->json(
             [
@@ -60,6 +76,7 @@ class ProjectController extends Controller
                     "name" => $project->name,
                     "slug" => $project->slug,
                     "api_key" => $apiKey,
+                    "environments" => $project->environments->values(),
                 ],
             ],
             201,
@@ -79,16 +96,23 @@ class ProjectController extends Controller
             );
         }
 
-        $projects = $user->projects()->latest()->paginate(10)->through(
-            fn(Project $project) => [
-                "id" => $project->id,
-                "name" => $project->name,
-                "slug" => $project->slug,
-                "api_key_prefix" => $project->api_key_prefix,
-                "is_active" => $project->is_active,
-                "created_at" => $project->created_at,
-            ],
-        );
+        $projects = $user->projects()
+            ->with("environments")
+            ->latest()
+            ->paginate(10)
+            ->through(function (Project $project) {
+                $project->ensureDefaultEnvironment();
+
+                return [
+                    "id" => $project->id,
+                    "name" => $project->name,
+                    "slug" => $project->slug,
+                    "api_key_prefix" => $project->api_key_prefix,
+                    "is_active" => $project->is_active,
+                    "created_at" => $project->created_at,
+                    "environments" => $project->environments->values(),
+                ];
+            });
 
         return response()->json(
             [

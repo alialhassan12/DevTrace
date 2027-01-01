@@ -3,7 +3,6 @@ import {
     getError,
     getErrors,
 } from "@/src/services/workspaceServices/errorsService";
-import type { Environment } from "@/src/types/environment";
 import type { ErrorDetail, ErrorListItem } from "@/src/types/error";
 import type { OverviewRange } from "@/src/types/overview";
 import type { Paginated } from "@/src/types/project";
@@ -11,7 +10,7 @@ import type { Paginated } from "@/src/types/project";
 /** Normalised filters in the query key, so undefined and "" never diverge. */
 export type ErrorsQuery = {
     page: number;
-    environment: Environment;
+    environmentId: string | null;
     range: OverviewRange;
     method: string | null;
     search: string | null;
@@ -19,7 +18,7 @@ export type ErrorsQuery = {
 
 export type UseErrorsParams = {
     page?: number;
-    environment?: Environment;
+    environmentId?: string | null;
     range?: OverviewRange;
     method?: string;
     search?: string;
@@ -40,7 +39,7 @@ export const useErrors = (
 ) => {
     const query: ErrorsQuery = {
         page: params.page ?? 1,
-        environment: params.environment ?? "development",
+        environmentId: params.environmentId ?? null,
         range: params.range ?? "24h",
         method: params.method?.trim() || null,
         search: params.search?.trim() || null,
@@ -52,12 +51,12 @@ export const useErrors = (
             getErrors(
                 projectId,
                 query.page,
-                query.environment,
+                query.environmentId ?? "",
                 query.range,
                 query.method ?? undefined,
                 query.search ?? undefined,
             ),
-        enabled: Boolean(projectId),
+        enabled: Boolean(projectId && query.environmentId),
         // Keep the current page on screen while the next one loads.
         placeholderData: keepPreviousData,
     });

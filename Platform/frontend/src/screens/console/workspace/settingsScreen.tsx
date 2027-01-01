@@ -7,6 +7,7 @@ import { AuthNotice } from "@/src/components/auth/auth-notice";
 import { WorkspaceShell } from "@/src/components/console/workspace/workspace-shell";
 import { ApiKeySection } from "@/src/components/console/workspace/settings/api-key-section";
 import { DangerZoneSection } from "@/src/components/console/workspace/settings/danger-zone-section";
+import { EnvironmentsSection } from "@/src/components/console/workspace/settings/environments-section";
 import { GeneralSection } from "@/src/components/console/workspace/settings/general-section";
 import {
     SettingsNav,
@@ -34,7 +35,8 @@ export function SettingsScreen({ projectId }: { projectId: string }) {
                             Settings
                         </h1>
                         <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-muted-foreground">
-                            Manage project details, API access, and deletion.
+                            Manage project details, environments, API access,
+                            and deletion.
                         </p>
                     </div>
 
@@ -113,6 +115,10 @@ export function SettingsScreen({ projectId }: { projectId: string }) {
                                 <div className="min-w-0">
                                     {section === "general" ? (
                                         <GeneralSection project={project} />
+                                    ) : section === "environments" ? (
+                                        <EnvironmentsSection
+                                            projectId={projectId}
+                                        />
                                     ) : section === "api-key" ? (
                                         <ApiKeySection
                                             projectId={projectId}
@@ -143,7 +149,7 @@ function SettingsSkeleton() {
             className="mt-7 grid animate-pulse gap-5 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:items-start"
         >
             <div className="space-y-1.5 rounded-2xl border border-border bg-card p-1.5">
-                {[0, 1, 2].map((item) => (
+                {[0, 1, 2, 3].map((item) => (
                     <div key={item} className="h-9 rounded-xl bg-muted" />
                 ))}
             </div>

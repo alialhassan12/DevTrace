@@ -1,3 +1,5 @@
+import type { Environment } from "./environment";
+
 export interface Project {
     id: string;
     name: string;
@@ -5,6 +7,7 @@ export interface Project {
     api_key_prefix: string;
     is_active: boolean;
     created_at: string;
+    environments: Environment[];
 }
 
 /**
@@ -16,6 +19,7 @@ export interface CreatedProject {
     name: string;
     slug: string;
     api_key: string;
+    environments: Environment[];
 }
 
 export interface PaginationLink {

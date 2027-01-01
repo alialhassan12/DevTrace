@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
     "project_id",
     "event_id",
     "schema_version",
-    "environment",
+    "environment_id",
     "sdk_name",
     "sdk_version",
     "host_name",
@@ -34,6 +34,11 @@ class MonitoringEvent extends Model
     public function project()
     {
         return $this->belongsTo(Project::class);
+    }
+
+    public function environment()
+    {
+        return $this->belongsTo(Environment::class);
     }
 
     protected function casts(): array

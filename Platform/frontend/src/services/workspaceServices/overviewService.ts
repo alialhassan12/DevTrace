@@ -4,13 +4,13 @@ import type { OverviewRange, OverviewResponse } from "@/src/types/overview";
 
 export const getOverview = async (
     projectId: string,
-    environment:string,
+    environmentId: string,
     range: OverviewRange = "24h",
 ): Promise<OverviewResponse> => {
     try {
         const response = await axiosInstance.get<OverviewResponse>(
             `/workspace/${projectId}/overview`,
-            { params: { environment,range } },
+            { params: { environment_id: environmentId, range } },
         );
         return response.data;
     } catch (error) {

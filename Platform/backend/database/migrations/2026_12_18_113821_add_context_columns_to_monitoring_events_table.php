@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('monitoring_events', function (Blueprint $table) {
-            $table->string('environment')->nullable();
+            $table->foreignUuid('environment_id')->nullable()->constrained('environments')->nullOnDelete();
             $table->string('sdk_name')->nullable();
             $table->string('sdk_version')->nullable();
             $table->string('host_name')->nullable();

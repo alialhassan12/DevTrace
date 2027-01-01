@@ -7,7 +7,6 @@ use App\Models\Project;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rule;
 
 class PerformanceController extends Controller
 {
@@ -15,7 +14,10 @@ class PerformanceController extends Controller
     {
         $user = $request->user();
 
-        $project = Project::where("id", $projectId)->where("user_id", $user->id)->first();
+        $project = Project::with("environments")
+            ->where("id", $projectId)
+            ->where("user_id", $user->id)
+            ->first();
         if (!$project) {
             return response()->json(
                 [
@@ -26,11 +28,23 @@ class PerformanceController extends Controller
         }
 
         $validated = $request->validate([
-            "environment" => ["required", "string", Rule::in(["production", "development"])],
+            "environment_id" => ["required", "uuid"],
             "range" => ["nullable", "string", "in:1h,24h,7d,30d"],
         ]);
 
-        $environment = $validated["environment"];
+        $environment = $project->environments->firstWhere(
+            "id",
+            strtolower($validated["environment_id"]),
+        );
+        if (!$environment) {
+            return response()->json(
+                [
+                    "message" => "Environment not found!",
+                ],
+                404,
+            );
+        }
+
         $range = $validated["range"] ?? "24h";
 
         $ranges = [
@@ -53,7 +67,7 @@ class PerformanceController extends Controller
             ->where("project_id", $project->id)
             ->where("received_at", ">=", $fromSql)
             ->where("received_at", "<", $toSql)
-            ->where("environment", $environment)
+            ->where("environment_id", $environment->id)
             ->selectRaw("percentile_cont(0.5) within group (order by duration_ms) as p50_ms")
             ->selectRaw("percentile_cont(0.95) within group (order by duration_ms) as p95_ms")
             ->selectRaw("percentile_cont(0.99) within group (order by duration_ms) as p99_ms")
@@ -77,7 +91,10 @@ class PerformanceController extends Controller
     {
         $user = $request->user();
 
-        $project = Project::where("id", $projectId)->where("user_id", $user->id)->first();
+        $project = Project::with("environments")
+            ->where("id", $projectId)
+            ->where("user_id", $user->id)
+            ->first();
         if (!$project) {
             return response()->json(
                 [
@@ -88,11 +105,23 @@ class PerformanceController extends Controller
         }
 
         $validated = $request->validate([
-            "environment" => ["required", "string", Rule::in(["production", "development"])],
+            "environment_id" => ["required", "uuid"],
             "range" => ["nullable", "string", "in:1h,24h,7d,30d"],
         ]);
 
-        $environment = $validated["environment"];
+        $environment = $project->environments->firstWhere(
+            "id",
+            strtolower($validated["environment_id"]),
+        );
+        if (!$environment) {
+            return response()->json(
+                [
+                    "message" => "Environment not found!",
+                ],
+                404,
+            );
+        }
+
         $range = $validated["range"] ?? "24h";
 
         $ranges = [
@@ -154,7 +183,7 @@ class PerformanceController extends Controller
             )
 
             ->where("project_id", $project->id)
-            ->where("environment", $environment)
+            ->where("environment_id", $environment->id)
             ->where("received_at", ">=", $fromSql)
             ->where("received_at", "<", $toSql)
 
@@ -209,7 +238,10 @@ class PerformanceController extends Controller
     {
         $user = $request->user();
 
-        $project = Project::where("id", $projectId)->where("user_id", $user->id)->first();
+        $project = Project::with("environments")
+            ->where("id", $projectId)
+            ->where("user_id", $user->id)
+            ->first();
         if (!$project) {
             return response()->json(
                 [
@@ -220,11 +252,23 @@ class PerformanceController extends Controller
         }
 
         $validated = $request->validate([
-            "environment" => ["required", "string", Rule::in(["production", "development"])],
+            "environment_id" => ["required", "uuid"],
             "range" => ["nullable", "string", "in:1h,24h,7d,30d"],
         ]);
 
-        $environment = $validated["environment"];
+        $environment = $project->environments->firstWhere(
+            "id",
+            strtolower($validated["environment_id"]),
+        );
+        if (!$environment) {
+            return response()->json(
+                [
+                    "message" => "Environment not found!",
+                ],
+                404,
+            );
+        }
+
         $range = $validated["range"] ?? "24h";
 
         $ranges = [
@@ -243,7 +287,7 @@ class PerformanceController extends Controller
 
         $distribution = DB::table("monitoring_events")
             ->where("project_id", $project->id)
-            ->where("environment", $environment)
+            ->where("environment_id", $environment->id)
             ->where("received_at", ">=", $fromSql)
             ->where("received_at", "<", $toSql)
             ->whereNotNull("duration_ms")
@@ -285,7 +329,10 @@ class PerformanceController extends Controller
     {
         $user = $request->user();
 
-        $project = Project::where("id", $projectId)->where("user_id", $user->id)->first();
+        $project = Project::with("environments")
+            ->where("id", $projectId)
+            ->where("user_id", $user->id)
+            ->first();
         if (!$project) {
             return response()->json(
                 [
@@ -296,11 +343,23 @@ class PerformanceController extends Controller
         }
 
         $validated = $request->validate([
-            "environment" => ["required", "string", Rule::in(["production", "development"])],
+            "environment_id" => ["required", "uuid"],
             "range" => ["nullable", "string", "in:1h,24h,7d,30d"],
         ]);
 
-        $environment = $validated["environment"];
+        $environment = $project->environments->firstWhere(
+            "id",
+            strtolower($validated["environment_id"]),
+        );
+        if (!$environment) {
+            return response()->json(
+                [
+                    "message" => "Environment not found!",
+                ],
+                404,
+            );
+        }
+
         $range = $validated["range"] ?? "24h";
 
         $ranges = [
@@ -321,7 +380,7 @@ class PerformanceController extends Controller
             ->where("project_id", $project->id)
             ->where("received_at", ">=", $fromSql)
             ->where("received_at", "<", $toSql)
-            ->where("environment", $environment)
+            ->where("environment_id", $environment->id)
             ->whereNotNull("duration_ms")
             ->orderByDesc("duration_ms")
             ->limit(20)

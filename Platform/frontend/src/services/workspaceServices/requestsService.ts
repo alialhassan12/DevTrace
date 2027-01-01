@@ -12,7 +12,7 @@ import type {
 export const getRequests = async (
     projectId: string,
     page = 1,
-    environment:string,
+    environmentId: string,
     range: OverviewRange = "24h",
     method?: string,
     statusCode?: RequestStatusClass,
@@ -25,7 +25,7 @@ export const getRequests = async (
         }>(`/workspace/${projectId}/requests`, {
             params: {
                 page,
-                environment,
+                environment_id: environmentId,
                 range,
                 method,
                 class: statusCode,

@@ -7,7 +7,6 @@ use App\Models\MonitoringEvent;
 use App\Models\Project;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class RequestsController extends Controller
 {
@@ -15,7 +14,10 @@ class RequestsController extends Controller
     {
         $user = $request->user();
 
-        $project = Project::where("id", $projectId)->where("user_id", $user->id)->first();
+        $project = Project::with("environments")
+            ->where("id", $projectId)
+            ->where("user_id", $user->id)
+            ->first();
 
         if (!$project) {
             return response()->json(
@@ -27,7 +29,7 @@ class RequestsController extends Controller
         }
 
         $validated = $request->validate([
-            "environment"=>["required","string",Rule::in(['production','development'])],
+            "environment_id" => ["required", "uuid"],
             "range" => ["nullable", "string", "in:1h,24h,7d,30d"],
             "method" => ["nullable", "string", "max:16"],
             "class" => ["nullable", "string", "in:2xx,3xx,4xx,5xx"],
@@ -35,7 +37,19 @@ class RequestsController extends Controller
             "route" => ["nullable", "string"],
         ]);
 
-        $environment=$validated["environment"];
+        $environment = $project->environments->firstWhere(
+            "id",
+            strtolower($validated["environment_id"]),
+        );
+        if (!$environment) {
+            return response()->json(
+                [
+                    "message" => "Environment not found!",
+                ],
+                404,
+            );
+        }
+
         $range = $validated["range"] ?? "24h";
         $method = $validated["method"] ?? null;
         $class = $validated["class"] ?? null;
@@ -59,7 +73,7 @@ class RequestsController extends Controller
         $requests = MonitoringEvent::where("project_id", $project->id)
             ->where("received_at", ">=", $fromSql)
             ->where("received_at", "<", $toSql)
-            ->where("environment",$environment)
+            ->where("environment_id", $environment->id)
             ->when($method, function ($query, $method) {
                 $query->where("method", strtoupper($method));
             })
@@ -91,7 +105,8 @@ class RequestsController extends Controller
                     "status_code" => $event->status_code,
                     "duration_ms" => $event->duration_ms,
                     "outcome" => $event->outcome,
-                    "environment" => $event->environment,
+                    "environment_id" => $event->environment_id,
+                    "environment" => $environment->slug,
                 ],
             );
 
@@ -115,7 +130,8 @@ class RequestsController extends Controller
             );
         }
 
-        $event = MonitoringEvent::where("project_id", $projectId)
+        $event = MonitoringEvent::with("environment")
+            ->where("project_id", $projectId)
             ->where("event_id", $eventId)
             ->first();
 
@@ -124,7 +140,9 @@ class RequestsController extends Controller
         }
 
         return response()->json([
-            "request" => $event,
+            "request" => array_merge($event->toArray(), [
+                "environment" => $event->environment?->slug,
+            ]),
         ]);
     }
 }

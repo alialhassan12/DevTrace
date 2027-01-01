@@ -1,9 +1,13 @@
 "use client";
 
-import { KeyRound, Settings, TriangleAlert } from "lucide-react";
+import { KeyRound, Layers, Settings, TriangleAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type SettingsSectionId = "general" | "api-key" | "danger-zone";
+export type SettingsSectionId =
+    | "general"
+    | "environments"
+    | "api-key"
+    | "danger-zone";
 
 const ITEMS: ReadonlyArray<{
     id: SettingsSectionId;
@@ -11,6 +15,7 @@ const ITEMS: ReadonlyArray<{
     icon: typeof Settings;
 }> = [
     { id: "general", label: "General", icon: Settings },
+    { id: "environments", label: "Environments", icon: Layers },
     { id: "api-key", label: "API key", icon: KeyRound },
     { id: "danger-zone", label: "Danger zone", icon: TriangleAlert },
 ];

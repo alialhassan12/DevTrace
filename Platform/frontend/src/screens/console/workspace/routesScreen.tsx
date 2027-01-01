@@ -15,15 +15,48 @@ import {
     RoutesSummarySkeleton,
 } from "@/src/components/console/workspace/routes/routes-summary";
 import { RoutesTable } from "@/src/components/console/workspace/routes/routes-table";
+import { useActiveEnvironment } from "@/src/hooks/useEnvironment";
 import { useOverview } from "@/src/hooks/workspace/useOverview";
 import { useGetRoutes, useGetSummary } from "@/src/hooks/workspace/useRoutes";
-import { parseEnvironment } from "@/src/types/environment";
+import type { Environment } from "@/src/types/environment";
 import type { OverviewRange } from "@/src/types/overview";
 import type { RouteSort } from "@/src/types/route";
 import { cn } from "@/lib/utils";
-import { useSearchParams } from "next/navigation";
 
 export function RoutesScreen({ projectId }: { projectId: string }) {
+    const { environment, environmentId } = useActiveEnvironment(projectId);
+    const overviewQuery = useOverview(projectId, environmentId, "24h");
+    const project = overviewQuery.data?.project;
+
+    return (
+        <WorkspaceShell
+            projectId={projectId}
+            projectName={project?.name}
+            projectSlug={project?.slug}
+            projectLoading={overviewQuery.isPending}
+        >
+            <RoutesContent
+                key={environmentId ?? "resolving-environment"}
+                projectId={projectId}
+                environment={environment}
+                environmentId={environmentId}
+                overviewQuery={overviewQuery}
+            />
+        </WorkspaceShell>
+    );
+}
+
+function RoutesContent({
+    projectId,
+    environment,
+    environmentId,
+    overviewQuery,
+}: {
+    projectId: string;
+    environment: Environment | null;
+    environmentId: string | null;
+    overviewQuery: ReturnType<typeof useOverview>;
+}) {
     const [range, setRange] = useState<OverviewRange>("24h");
     const [page, setPage] = useState(1);
     const [method, setMethod] = useState("");
@@ -31,10 +64,6 @@ export function RoutesScreen({ projectId }: { projectId: string }) {
     const [search, setSearch] = useState("");
     const [sort, setSort] = useState<RouteSort>("requests");
 
-    const params = useSearchParams();
-    const environment = parseEnvironment(params.get("environment"));
-
-    const overviewQuery = useOverview(projectId, environment, "24h");
     const {
         data,
         isPending,
@@ -45,7 +74,7 @@ export function RoutesScreen({ projectId }: { projectId: string }) {
         isPlaceholderData,
     } = useGetRoutes(projectId, {
         page,
-        environment,
+        environmentId,
         range,
         method: method || undefined,
         search: search || undefined,
@@ -60,7 +89,7 @@ export function RoutesScreen({ projectId }: { projectId: string }) {
         isFetching: summaryFetching,
         isPlaceholderData: summaryIsPlaceholder,
     } = useGetSummary(projectId, {
-        environment,
+        environmentId,
         range,
         method: method || undefined,
         search: search || undefined,
@@ -109,13 +138,7 @@ export function RoutesScreen({ projectId }: { projectId: string }) {
     };
 
     return (
-        <WorkspaceShell
-            projectId={projectId}
-            projectName={project?.name}
-            projectSlug={project?.slug}
-            environment={environment}
-            projectLoading={overviewPending}
-        >
+        <>
             <div className="shell flex-1 pb-16 pt-8 md:pt-10">
                 <div className="frame">
                     <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
@@ -126,7 +149,7 @@ export function RoutesScreen({ projectId }: { projectId: string }) {
                                 </h1>
                                 {environment ? (
                                     <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-1 text-[11.5px] font-medium text-muted-foreground">
-                                        {environment}
+                                        {environment.slug}
                                     </span>
                                 ) : null}
                             </div>
@@ -394,6 +417,6 @@ export function RoutesScreen({ projectId }: { projectId: string }) {
                     )}
                 </div>
             </div>
-        </WorkspaceShell>
+        </>
     );
 }

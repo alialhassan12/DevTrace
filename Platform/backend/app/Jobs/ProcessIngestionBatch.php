@@ -37,7 +37,7 @@ class ProcessIngestionBatch implements ShouldQueue
                 'project_id' => $this->projectId,
                 'event_id' => $event['event_id'],
                 'schema_version' => $event['schema_version'],
-                'environment'=>$event['service']['environment']?? null,
+                'environment_id'=>$event['environment_id'] ?? null,
                 'sdk_name'=>$event['sdk']['name']?? null,
                 'sdk_version'=>$event['sdk']['version']?? null,
                 'host_name'=>$event['host']['hostname']?? null,

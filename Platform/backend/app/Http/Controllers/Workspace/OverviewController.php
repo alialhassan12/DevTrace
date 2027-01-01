@@ -7,7 +7,6 @@ use App\Models\Project;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rule;
 
 class OverviewController extends Controller
 {
@@ -15,8 +14,9 @@ class OverviewController extends Controller
     {
         $user = $request->user();
 
-        $project = Project::where("id", $projectId)
-            ->where("user_id" , $user->id)
+        $project = Project::with("environments")
+            ->where("id", $projectId)
+            ->where("user_id", $user->id)
             ->first();
         if (!$project) {
             return response()->json(
@@ -28,11 +28,23 @@ class OverviewController extends Controller
         }
 
         $validated = $request->validate([
-            "environment"=>["required","string",Rule::in(['production','development'])],
+            "environment_id" => ["required", "uuid"],
             "range" => ["nullable", "string", "in:1h,24h,7d,30d"],
         ]);
 
-        $environment=$validated["environment"];
+        $environment = $project->environments->firstWhere(
+            "id",
+            strtolower($validated["environment_id"]),
+        );
+        if (!$environment) {
+            return response()->json(
+                [
+                    "message" => "Environment not found!",
+                ],
+                404,
+            );
+        }
+
         $range = $validated["range"] ?? "24h";
 
         $ranges = [
@@ -59,7 +71,7 @@ class OverviewController extends Controller
             ->where("project_id", $project->id)
             ->where("received_at", ">=", $fromSql)
             ->where("received_at", "<", $toSql)
-            ->where("environment",$environment)
+            ->where("environment_id", $environment->id)
             ->selectRaw("count(*) as requests")
             ->selectRaw("count(*) filter (where outcome = 'error' or status_code >= 500) as errors")
             ->selectRaw(
@@ -90,7 +102,7 @@ class OverviewController extends Controller
             ->where("project_id", $project->id)
             ->where("received_at", ">=", $fromSql)
             ->where("received_at", "<", $toSql)
-            ->where("environment",$environment)
+            ->where("environment_id", $environment->id)
             ->selectRaw("coalesce(route, path) as route")
             ->selectRaw("count(*) as requests")
             ->selectRaw("count(*) filter (where outcome = 'error' or status_code >= 500) as errors")
@@ -119,7 +131,7 @@ class OverviewController extends Controller
         $recentErrors = DB::table("monitoring_events")
             ->where("project_id", $project->id)
             ->where(fn($q) => $q->where("outcome", "error")->orWhere("status_code", ">=", 500))
-            ->where("environment",$environment)
+            ->where("environment_id", $environment->id)
             ->orderByDesc("received_at")
             ->orderByDesc("id")
             ->limit(5)
@@ -155,7 +167,7 @@ class OverviewController extends Controller
         //4 Latest 10 requests for the Overview feed.
         $recentRequests = DB::table("monitoring_events")
             ->where("project_id", $project->id)
-            ->where("environment",$environment)
+            ->where("environment_id", $environment->id)
             ->orderByDesc("received_at")
             ->orderByDesc("id")
             ->limit(10)
@@ -169,7 +181,6 @@ class OverviewController extends Controller
                 "status_code",
                 "duration_ms",
                 "outcome",
-                "environment",
             ])
             ->selectRaw("(error is not null) as has_error")
             ->get()
@@ -184,7 +195,8 @@ class OverviewController extends Controller
                     "status_code" => $row->status_code !== null ? (int) $row->status_code : null,
                     "duration_ms" => $ms($row->duration_ms),
                     "outcome" => $row->outcome,
-                    "environment" => $row->environment,
+                    "environment_id" => $environment->id,
+                    "environment" => $environment->slug,
                     "has_error" => (bool) $row->has_error,
                 ],
             )
@@ -193,10 +205,10 @@ class OverviewController extends Controller
         //5 Workspace header metadata.
         $lastEvent = DB::table("monitoring_events")
             ->where("project_id", $project->id)
-            ->where("environment",$environment)
+            ->where("environment_id", $environment->id)
             ->orderByDesc("received_at")
             ->orderByDesc("id")
-            ->first(["received_at", "environment"]);
+            ->first(["received_at", "environment_id"]);
 
         return response()->json(
             [

@@ -7,7 +7,6 @@ use App\Models\Project;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rule;
 
 class RoutesController extends Controller
 {
@@ -15,7 +14,10 @@ class RoutesController extends Controller
     {
         $user = $request->user();
 
-        $project = Project::where("id", $projectId)->where("user_id", $user->id)->first();
+        $project = Project::with("environments")
+            ->where("id", $projectId)
+            ->where("user_id", $user->id)
+            ->first();
 
         if (!$project) {
             return response()->json(
@@ -27,14 +29,26 @@ class RoutesController extends Controller
         }
 
         $validated = $request->validate([
-            "environment"=>["required","string",Rule::in(['production','development'])],
+            "environment_id" => ["required", "uuid"],
             "range" => ["nullable", "string", "in:1h,24h,7d,30d"],
             "method" => ["nullable", "string", "max:16"],
             "search" => ["nullable", "string"],
             "sort" => ["nullable", "string", "in:requests,errors,error_rate,p95_ms,last_seen"],
         ]);
 
-        $environment=$validated["environment"];
+        $environment = $project->environments->firstWhere(
+            "id",
+            strtolower($validated["environment_id"]),
+        );
+        if (!$environment) {
+            return response()->json(
+                [
+                    "message" => "Environment not found!",
+                ],
+                404,
+            );
+        }
+
         $range = $validated["range"] ?? "24h";
         $method = $validated["method"] ?? null;
         $search = $validated["search"] ?? null;
@@ -71,7 +85,7 @@ class RoutesController extends Controller
             ->where("project_id", $project->id)
             ->where("received_at", ">=", $fromSql)
             ->where("received_at", "<", $toSql)
-            ->where("environment",$environment)
+            ->where("environment_id", $environment->id)
             ->when(filled($method), fn($query) => $query->where("method", strtoupper($method)))
             ->when(filled($search), function ($query) use ($search) {
                 $term = addcslashes(trim($search), "\\%_");
@@ -131,7 +145,10 @@ class RoutesController extends Controller
     {
         $user = $request->user();
 
-        $project = Project::where("id", $projectId)->where("user_id", $user->id)->first();
+        $project = Project::with("environments")
+            ->where("id", $projectId)
+            ->where("user_id", $user->id)
+            ->first();
 
         if (!$project) {
             return response()->json(
@@ -143,13 +160,25 @@ class RoutesController extends Controller
         }
 
         $validated = $request->validate([
-            "environment" => ["required", "string", Rule::in(["production", "development"])],
+            "environment_id" => ["required", "uuid"],
             "range" => ["nullable", "string", "in:1h,24h,7d,30d"],
             "method" => ["nullable", "string", "max:16"],
             "search" => ["nullable", "string"],
         ]);
 
-        $environment = $validated["environment"];
+        $environment = $project->environments->firstWhere(
+            "id",
+            strtolower($validated["environment_id"]),
+        );
+        if (!$environment) {
+            return response()->json(
+                [
+                    "message" => "Environment not found!",
+                ],
+                404,
+            );
+        }
+
         $range = $validated["range"] ?? "24h";
         $method = $validated["method"] ?? null;
         $search = $validated["search"] ?? null;
@@ -187,7 +216,7 @@ class RoutesController extends Controller
             ->where("project_id", $project->id)
             ->where("received_at", ">=", $fromSql)
             ->where("received_at", "<", $toSql)
-            ->where("environment", $environment)
+            ->where("environment_id", $environment->id)
             ->when(filled($method), fn($query) => $query->where("method", strtoupper($method)))
             ->when(filled($search), function ($query) use ($search) {
                 $term = addcslashes(trim($search), "\\%_");
