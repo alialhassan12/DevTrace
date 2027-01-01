@@ -1,0 +1,92 @@
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: devtrace:latest
+    container_name: devtrace-app
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: https://devtrace-api.alialhsn.dev
+      LOG_CHANNEL: stderr
+      QUEUE_CONNECTION: redis
+      CACHE_STORE: redis
+      SESSION_DRIVER: redis
+      REDIS_CLIENT: predis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PREFIX: devtrace_
+    volumes:
+      - devtrace_storage:/app/storage
+    networks:
+      - proxy
+      - backend
+
+  worker:
+    image: devtrace:latest
+    container_name: devtrace-worker
+    restart: unless-stopped
+    init: true
+    command:
+      - php
+      - artisan
+      - queue:work
+      - redis
+      - --sleep=3
+      - --tries=3
+      - --timeout=90
+    env_file:
+      - .env
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      LOG_CHANNEL: stderr
+      QUEUE_CONNECTION: redis
+      REDIS_CLIENT: predis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PREFIX: devtrace_
+    volumes:
+      - devtrace_storage:/app/storage
+    networks:
+      - backend
+    stop_grace_period: 1m
+
+  scheduler:
+    image: devtrace:latest
+    container_name: devtrace-scheduler
+    restart: unless-stopped
+    init: true
+    command:
+      - php
+      - artisan
+      - schedule:work
+    env_file:
+      - .env
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      LOG_CHANNEL: stderr
+      REDIS_CLIENT: predis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PREFIX: devtrace_
+    volumes:
+      - devtrace_storage:/app/storage
+    networks:
+      - backend
+
+volumes:
+  devtrace_storage:
+
+networks:
+  proxy:
+    external: true
+  backend:
+    external: true
