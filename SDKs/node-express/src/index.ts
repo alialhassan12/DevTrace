@@ -1,7 +1,7 @@
 import { createDevTraceMiddleware } from "./middleware/devtrace.middleware.js";
 import { Transport } from "./transport/transport.js";
 import type { DevTraceMiddleware, DevTraceOptions, ResolvedDevTraceOptions } from "./types/options.js";
-import { DEFAULT_BATCH_SIZE, DEFAULT_ENDPOINT, DEFAULT_FLUSH_INTERVAL_MS, DEFAULT_MAX_QUEUE_SIZE, DEFAULT_MAX_RETRIES, DEFAULT_RETRY_BASE_DELAY_MS, DEFAULT_TIMEOUT_MS, SDK_VERSION } from "./config/defaults.js";
+import { DEFAULT_BATCH_SIZE, DEFAULT_FLUSH_INTERVAL_MS, DEFAULT_MAX_QUEUE_SIZE, DEFAULT_MAX_RETRIES, DEFAULT_RETRY_BASE_DELAY_MS, DEFAULT_TIMEOUT_MS, SDK_VERSION } from "./config/defaults.js";
 
 export { SDK_VERSION };
 export { devTraceErrorHandler } from "./instrumentation/error.js";
@@ -9,13 +9,6 @@ export { devTraceErrorHandler } from "./instrumentation/error.js";
 const resolveOptions = (options: DevTraceOptions): ResolvedDevTraceOptions => {
     if (!options || typeof options.apiKey !== "string" || options.apiKey.trim() === "") {
         throw new Error("[DevTrace] apiKey is required");
-    }
-
-    const endpoint = options.endpoint ?? DEFAULT_ENDPOINT;
-    try {
-        new URL(endpoint);
-    } catch {
-        throw new Error(`[DevTrace] endpoint is not a valid URL: ${endpoint}`);
     }
 
     if (options.batchSize && (options.batchSize <= 0 || options.batchSize > 1000)) {
@@ -44,7 +37,6 @@ const resolveOptions = (options: DevTraceOptions): ResolvedDevTraceOptions => {
 
     return {
         apiKey: options.apiKey,
-        endpoint,
         serviceName: options.serviceName ?? null,
         environment: options.environment ?? process.env.NODE_ENV ?? "development",
         batchSize: options.batchSize ?? DEFAULT_BATCH_SIZE,
@@ -64,7 +56,6 @@ export const devTrace = (options: DevTraceOptions): DevTraceMiddleware => {
     // inside the middleware would give each request its own queue and its own
     // interval timer — no batching, and a timer leak per request.
     const transport = new Transport({
-        endpoint: resolved.endpoint,
         apiKey: resolved.apiKey,
         batchSize: resolved.batchSize,
         flushIntervalMs: resolved.flushIntervalMs,

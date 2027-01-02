@@ -2,6 +2,7 @@ import http from "node:http";
 import type { AddressInfo } from "node:net";
 import express from "express";
 import { describe, expect, it } from "vitest";
+import { DEFAULT_ENDPOINT } from "../src/config/defaults.js";
 import { devTrace } from "../src/index.js";
 import type { DevTraceMiddleware } from "../src/types/options.js";
 
@@ -14,6 +15,8 @@ interface IngestOptions {
 interface Ingest {
     /** One entry per HTTP request the transport made. */
     posts: { count: number; at: number }[];
+    /** URLs the transport sent to (must always be the hosted endpoint). */
+    targets: string[];
     port: number;
     close: () => Promise<void>;
 }
@@ -23,6 +26,7 @@ const startIngest = async (
     respond: IngestOptions | ((attempt: number) => IngestOptions) = {}
 ): Promise<Ingest> => {
     const posts: Ingest["posts"] = [];
+    const targets: string[] = [];
 
     const server = http.createServer((req, res) => {
         let body = "";
@@ -40,15 +44,32 @@ const startIngest = async (
     });
 
     await new Promise<void>((resolve) => server.listen(0, resolve));
+    const port = (server.address() as AddressInfo).port;
+
+    // The SDK always posts to the hosted DEFAULT_ENDPOINT. Redirect that exact
+    // URL to this test server so the transport can be exercised without
+    // exposing an endpoint override in the public API.
+    const nativeFetch = globalThis.fetch;
+    globalThis.fetch = ((input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+        const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+        if (url !== DEFAULT_ENDPOINT) {
+            return Promise.reject(new Error(`Unexpected fetch URL: ${url}`));
+        }
+        targets.push(url);
+        return nativeFetch(`http://127.0.0.1:${port}/ingest`, init);
+    }) as typeof fetch;
 
     return {
         posts,
-        port: (server.address() as AddressInfo).port,
-        close: () =>
-            new Promise<void>((resolve) => {
+        targets,
+        port,
+        close: async () => {
+            globalThis.fetch = nativeFetch;
+            await new Promise<void>((resolve) => {
                 server.closeAllConnections();
                 server.close(() => resolve());
-            }),
+            });
+        },
     };
 };
 
@@ -86,7 +107,6 @@ describe("batching", () => {
         const ingest = await startIngest({ delayMs: 5 }); // slow-ish, like a real backend
         const tracer = devTrace({
             apiKey: "k",
-            endpoint: `http://127.0.0.1:${ingest.port}/ingest`,
             batchSize: 50,
             flushIntervalMs: 60_000, // keep the timer out of this test
             maxRetries: 0,
@@ -99,6 +119,7 @@ describe("batching", () => {
         await tracer.shutdown(3000);
 
         expect(ingest.posts.map((p) => p.count)).toEqual([50, 50]);
+        expect(ingest.targets).toEqual([DEFAULT_ENDPOINT, DEFAULT_ENDPOINT]);
 
         await app.close();
         await ingest.close();
@@ -108,7 +129,6 @@ describe("batching", () => {
         const ingest = await startIngest();
         const tracer = devTrace({
             apiKey: "k",
-            endpoint: `http://127.0.0.1:${ingest.port}/ingest`,
             batchSize: 50,
             flushIntervalMs: 200,
             maxRetries: 0,
@@ -132,7 +152,6 @@ describe("batching", () => {
         const ingest = await startIngest();
         const tracer = devTrace({
             apiKey: "k",
-            endpoint: `http://127.0.0.1:${ingest.port}/ingest`,
             batchSize: 50,
             flushIntervalMs: 60_000,
             maxRetries: 0,
@@ -155,7 +174,6 @@ describe("retry classification", () => {
         const ingest = await startIngest({ status: 401 });
         const tracer = devTrace({
             apiKey: "k",
-            endpoint: `http://127.0.0.1:${ingest.port}/ingest`,
             batchSize: 1,
             flushIntervalMs: 60_000,
             maxRetries: 3,
@@ -176,7 +194,6 @@ describe("retry classification", () => {
         const ingest = await startIngest({ status: 500 });
         const tracer = devTrace({
             apiKey: "k",
-            endpoint: `http://127.0.0.1:${ingest.port}/ingest`,
             batchSize: 1,
             flushIntervalMs: 60_000,
             maxRetries: 2,
@@ -202,7 +219,6 @@ describe("retry classification", () => {
         );
         const tracer = devTrace({
             apiKey: "k",
-            endpoint: `http://127.0.0.1:${ingest.port}/ingest`,
             batchSize: 1,
             flushIntervalMs: 60_000,
             maxRetries: 1,
@@ -227,7 +243,6 @@ describe("shutdown", () => {
         const ingest = await startIngest({ delayMs: 10_000 }); // never answers in time
         const tracer = devTrace({
             apiKey: "k",
-            endpoint: `http://127.0.0.1:${ingest.port}/ingest`,
             batchSize: 1,
             flushIntervalMs: 60_000,
             maxRetries: 5,
@@ -254,7 +269,6 @@ describe("shutdown", () => {
         const ingest = await startIngest();
         const tracer = devTrace({
             apiKey: "k",
-            endpoint: `http://127.0.0.1:${ingest.port}/ingest`,
             batchSize: 50,
             flushIntervalMs: 60_000,
             maxRetries: 0,

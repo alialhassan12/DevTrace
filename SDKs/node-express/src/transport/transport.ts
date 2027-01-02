@@ -1,4 +1,4 @@
-import { DEFAULT_SHUTDOWN_TIMEOUT_MS, MAX_RETRY_DELAY_MS, SDK_NAME, SDK_VERSION } from "../config/defaults.js";
+import { DEFAULT_ENDPOINT, DEFAULT_SHUTDOWN_TIMEOUT_MS, MAX_RETRY_DELAY_MS, SDK_NAME, SDK_VERSION } from "../config/defaults.js";
 import type { MonitoringEvent } from "../types/monitoring-event.js";
 import type { ResolvedDevTraceOptions } from "../types/options.js";
 import { EventQueue } from "./event-queue.js";
@@ -11,7 +11,6 @@ import { EventQueue } from "./event-queue.js";
  */
 export type TransportConfig = Pick<
     ResolvedDevTraceOptions,
-    | "endpoint"
     | "apiKey"
     | "batchSize"
     | "flushIntervalMs"
@@ -311,7 +310,7 @@ export class Transport{
      */
     private async send(batch:MonitoringEvent[]):Promise<SendResult>{
         try {
-            const response=await fetch(this.config.endpoint,{
+            const response=await fetch(DEFAULT_ENDPOINT,{
                 method:"POST",
                 headers:{
                     "Content-Type":"application/json",

@@ -1,6 +1,6 @@
 {
   "name": "@devtrace/node-express",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "DevTrace monitoring SDK for Node.js Express applications",
   "license": "MIT",
   "type": "module",

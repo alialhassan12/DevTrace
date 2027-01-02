@@ -197,9 +197,9 @@ npm test
 npm run build
 ```
 
-The default ingestion endpoint in the SDK currently points at
-`http://localhost:8000/api/v1/ingest`. Pass `endpoint` explicitly to target a
-different API.
+The SDK sends events to the hosted ingestion endpoint
+`https://devtrace-api.alialhsn.dev/api/v1/ingest`. The URL is fixed in the SDK and
+is not configurable.
 
 ---
 
@@ -213,7 +213,6 @@ const app = express();
 
 const tracer = devTrace({
   apiKey: process.env.DEVTRACE_API_KEY!,
-  endpoint: "http://localhost:8000/api/v1/ingest",
   serviceName: "orders-api",
   environment: process.env.NODE_ENV, // defaults to NODE_ENV, then "development"
 });
@@ -247,7 +246,6 @@ process.on("SIGTERM", async () => {
 | Option | Default | Notes |
 | --- | --- | --- |
 | `apiKey` | required | Project API key (`dt_live_<prefix>.<secret>`) |
-| `endpoint` | `http://localhost:8000/api/v1/ingest` | Ingestion URL |
 | `serviceName` | `null` | Stored in `service.name` |
 | `environment` | `NODE_ENV`, then `development` | Stored in `service.environment` |
 | `batchSize` | `50` | 1-1000; a full batch flushes immediately |
@@ -257,6 +255,8 @@ process.on("SIGTERM", async () => {
 | `timeoutMs` | `5000` | Per-request timeout and default shutdown deadline |
 | `retryBaseDelayMs` | `1000` | Exponential backoff base |
 
+Events always go to the hosted ingestion endpoint
+(`https://devtrace-api.alialhsn.dev/api/v1/ingest`), which is fixed in the SDK.
 Delivery is best-effort and kept in memory: if the API is unreachable long
 enough for retries to run out, those events are dropped with a warning. Call
 `shutdown()` from your signal handler to avoid losing the tail of the queue.
@@ -340,8 +340,7 @@ Tracked in detail in [`docs/design_doc.md`](docs/design_doc.md), section 12:
   exist).
 - Fix the OAuth frontend-origin config key and verify real Google/GitHub
   callbacks end to end.
-- Publish `@devtrace/node-express` to npm and point its default endpoint at a
-  production ingestion URL.
+- Publish `@devtrace/node-express` to npm with a changelog and install docs.
 - Add automated backend feature tests and a committed Playwright suite for the
   dashboard.
 - Add retention/partitioning and environment-aligned indexes on

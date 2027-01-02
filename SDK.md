@@ -197,7 +197,7 @@ Shared by every DevTrace SDK. Field names are `snake_case`; bump
   "event_id": "uuid",                  // dedupe key on ingestion
   "request_id": "uuid or client id",   // correlation
   "timestamp": "2026-11-27T10:00:00.000Z",  // request start
-  "sdk":      { "name": "node-express", "version": "0.1.0", "language": "node" },
+  "sdk":      { "name": "node-express", "version": "1.0.0", "language": "node" },
   "service":  { "name": "orders-api", "environment": "production" },
   "host":     { "hostname": "...", "pid": 1234, "runtime_version": "v22.22.3" },
   "request":  {
@@ -258,17 +258,18 @@ so shutdown can never leave events behind.
 ### One attempt (`send`)
 
 ```
-POST <endpoint>
+POST https://devtrace-api.alialhsn.dev/api/v1/ingest
 Authorization: Bearer <apiKey>
 Content-Type: application/json
-User-Agent: devtrace-node-express/0.1.0
+User-Agent: devtrace-node-express/1.0.0
 
 { "events": [ ... ] }
 ```
 
-Timeout via `AbortSignal.timeout(timeoutMs)`. The response body is always read
-(`response.text()`) so sockets aren't held open until GC. `send` never logs and
-never throws — it only classifies the outcome.
+The ingestion URL is fixed to `DEFAULT_ENDPOINT` in `src/config/defaults.ts`; it is
+not configurable through `devTrace()`. Timeout via `AbortSignal.timeout(timeoutMs)`.
+The response body is always read (`response.text()`) so sockets aren't held open
+until GC. `send` never logs and never throws — it only classifies the outcome.
 
 ### Result classification
 
@@ -356,7 +357,6 @@ process exit.
 | Option | Default | Valid range | Notes |
 |---|---|---|---|
 | `apiKey` | — | required, non-empty | sent as `Authorization: Bearer` |
-| `endpoint` | `http://localhost:8000/api/v1/ingest` | valid URL | **replace before publishing** |
 | `serviceName` | `null` | any string | shown in the dashboard |
 | `environment` | `process.env.NODE_ENV` → `"development"` | any string | |
 | `batchSize` | `50` | 1–1000 | events per POST; flush when reached |
@@ -366,9 +366,13 @@ process exit.
 | `maxRetries` | `3` | 0–10 | retries after the first try |
 | `retryBaseDelayMs` | `1000` | 1–60000 | first backoff; doubles per retry |
 
-Invalid input throws from `devTrace()` at startup, never per request. A bad
-`endpoint` URL, an empty `apiKey`, or an out-of-range number fails immediately and
-loudly, which is what you want at boot.
+The ingestion URL is fixed to the hosted endpoint
+(`https://devtrace-api.alialhsn.dev/api/v1/ingest`) in `src/config/defaults.ts`;
+`endpoint` is not an accepted option.
+
+Invalid input throws from `devTrace()` at startup, never per request. An empty
+`apiKey` or an out-of-range number fails immediately and loudly, which is what you
+want at boot.
 
 ---
 
@@ -395,8 +399,6 @@ loudly, which is what you want at boot.
 - **Queue overflow is silent.** `droppedCount` is tracked but nothing reads it yet.
 - **No request bodies, query strings, headers, or IPs are captured yet** — those
   contract fields are reserved for a later release with redaction.
-- **The ingestion contract is unverified.** The Laravel endpoint does not exist in
-  this repo yet; `POST { events: [...] }` with Bearer auth is the assumed contract.
 
 ---
 
@@ -407,5 +409,6 @@ loudly, which is what you want at boot.
 - Always `await tracer.shutdown()` (or `flush()`) before asserting, and before the
   test process exits, or queued events are simply lost.
 - `EventQueue` is pure and synchronous — unit-test it without timers.
-- For transport tests, stub `fetch` and assert on request count and `Retry-After`
-  handling; use fake timers for the interval and backoff paths.
+- Transport tests replace `globalThis.fetch` to redirect `DEFAULT_ENDPOINT` to a
+  local stub server, while asserting the transport targeted `DEFAULT_ENDPOINT`.
+  Use fake timers for the interval and backoff paths.

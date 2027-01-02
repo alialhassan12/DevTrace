@@ -3,8 +3,6 @@ import type { RequestHandler } from "express";
 export interface DevTraceOptions {
     /** API key from the DevTrace dashboard. Required. */
     apiKey: string;
-    /** Ingestion URL. Defaults to the DevTrace ingestion endpoint. */
-    endpoint?: string;
     /** Name of this service as shown in the dashboard, e.g. "orders-api". */
     serviceName?: string;
     /** Defaults to `process.env.NODE_ENV`, then "development". */
@@ -20,7 +18,6 @@ export interface DevTraceOptions {
 /** Options after validation and defaults have been applied. */
 export interface ResolvedDevTraceOptions {
     apiKey: string;
-    endpoint: string;
     serviceName: string | null;
     environment: string;
     batchSize:number;

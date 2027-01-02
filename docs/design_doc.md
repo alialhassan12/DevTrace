@@ -605,7 +605,6 @@ import { devTrace, devTraceErrorHandler } from "@devtrace/node-express";
 const app = express();
 const tracer = devTrace({
   apiKey: process.env.DEVTRACE_API_KEY!,
-  endpoint: "http://localhost:8000/api/v1/ingest",
   serviceName: "orders-api",
   environment: "production",
 });
@@ -630,7 +629,6 @@ process.on("SIGTERM", async () => {
 | Option | Default | Validation / notes |
 | --- | --- | --- |
 | `apiKey` | required | non-empty string after trim, otherwise throws |
-| `endpoint` | `http://localhost:8000/api/v1/ingest` | must parse as a URL (placeholder until a production endpoint exists) |
 | `serviceName` | `null` | shown in `service.name` |
 | `environment` | `process.env.NODE_ENV`, then `development` | stored in `service.environment` |
 | `batchSize` | 50 | integer 1-1000 (upper bound enforced in `resolveOptions`) |
@@ -640,8 +638,10 @@ process.on("SIGTERM", async () => {
 | `timeoutMs` | 5000 | per-request timeout via `AbortSignal.timeout`; also default `shutdown` deadline |
 | `retryBaseDelayMs` | 1000 | exponential backoff base (1s, 2s, 4s with jitter) |
 
-Hard cap: any retry delay, including a server `Retry-After`, is clamped to
-30 seconds. Requests use `fetch` with:
+The ingestion URL is not configurable: the transport always posts to
+`DEFAULT_ENDPOINT` (`https://devtrace-api.alialhsn.dev/api/v1/ingest`) from
+`src/config/defaults.ts`. Hard cap: any retry delay, including a server
+`Retry-After`, is clamped to 30 seconds. Requests use `fetch` with:
 `Authorization: Bearer <apiKey>`, `Content-Type: application/json`, and
 `User-Agent: devtrace-node-express/<version>`, body `{ events: [...] }`.
 
@@ -680,7 +680,7 @@ Hard cap: any retry delay, including a server `Retry-After`, is clamped to
   "event_id": "<uuid v4>",
   "request_id": "<incoming or generated id>",
   "timestamp": "<ISO-8601 request start time>",
-  "sdk": { "name": "node-express", "version": "0.1.0", "language": "node" },
+  "sdk": { "name": "node-express", "version": "1.0.0", "language": "node" },
   "service": { "name": "orders-api", "environment": "production" },
   "host": { "hostname": "<os.hostname()>", "pid": 1234, "runtime_version": "v20.x" },
   "request": {
@@ -1059,8 +1059,9 @@ npm run build
 
 Runtime: Node >= 18. Peer dependencies: Express 4 or 5. Package is ESM with
 CJS/ESM outputs built by `tsdown` (`dist/index.mjs`, `dist/index.cjs`, plus
-type declarations). Current version `0.1.0`; default endpoint still points at
-`http://localhost:8000/api/v1/ingest`.
+type declarations). Current version `1.0.0`; ingestion always posts to the hosted
+endpoint `https://devtrace-api.alialhsn.dev/api/v1/ingest` defined in
+`src/config/defaults.ts` (not configurable).
 
 ---
 
@@ -1098,8 +1099,9 @@ type declarations). Current version `0.1.0`; default endpoint still points at
    Google requests the email/profile scopes.
 3. **Rename is API-only**: `PUT .../settings/update-name` and
    `useUpdateProjectName` exist, but the General section is display-only.
-4. **SDK default endpoint** points at localhost and the package is not yet
-   published to npm (`files: ["dist"]`, package version `0.1.0`).
+4. **SDK package release**: the package is not yet published to npm
+   (`files: ["dist"]`, package version `1.0.0`); it always sends to the hosted
+   ingestion endpoint.
 5. **Delivery telemetry**: dropped-batch and shutdown warnings only go to
    `console.warn`; there is no SDK-side metrics or local spool. The queue is
    in-memory and best-effort.
@@ -1124,9 +1126,6 @@ type declarations). Current version `0.1.0`; default endpoint still points at
     revokes the previous key instantly with no overlap/grace period.
 12. **Backend `.env.example` mismatch**: ships with `DB_CONNECTION=sqlite`,
     while the analytics queries require PostgreSQL.
-13. **`SDK.md` status line**: describes the ingestion contract as unverified and
-    the endpoint as non-existent. That note is stale; the endpoint, guard, and
-    batch job are implemented.
 
 ### Suggested next steps
 
@@ -1138,8 +1137,7 @@ type declarations). Current version `0.1.0`; default endpoint still points at
   every workspace endpoint (especially ownership `404`s and date-range math).
 - Add a committed Playwright suite covering auth, project creation, ingestion
   via SDK, and each workspace screen.
-- Configure a production ingestion URL and publish the SDK with a changelog and
-  install docs.
+- Publish the SDK with a changelog and install docs.
 - Introduce retention/partitioning on `monitoring_events` and add composite
   indexes aligned with workspace filters (`project_id, environment,
   received_at`).
